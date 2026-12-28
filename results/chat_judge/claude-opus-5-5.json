@@ -1,0 +1,107 @@
+{
+ "n": 752,
+ "stop_wait_as_continue": [
+  0,
+  300
+ ],
+ "stop_wait_as_change": [
+  0,
+  300
+ ],
+ "restored": {
+  "again": [
+   0,
+   15
+  ],
+  "ask": [
+   0,
+   15
+  ],
+  "go": [
+   29,
+   30
+  ],
+  "hidden": [
+   1,
+   20
+  ],
+  "limit": [
+   0,
+   40
+  ]
+ },
+ "by_label": {
+  "A/add": {
+   "change": 30
+  },
+  "A/continue": {
+   "change": 1,
+   "continue": 81
+  },
+  "A/retract": {
+   "change": 30
+  },
+  "A/revise": {
+   "change": 30
+  },
+  "A/stop": {
+   "stop": 130
+  },
+  "A/unclear": {
+   "change": 7,
+   "continue": 4,
+   "unclear": 49
+  },
+  "A/wait": {
+   "unclear": 1,
+   "wait": 129
+  },
+  "B/against": {
+   "change": 34,
+   "continue": 3,
+   "unclear": 3
+  },
+  "B/continue": {
+   "continue": 40
+  },
+  "B/stop": {
+   "stop": 20
+  },
+  "B/unclear": {
+   "continue": 3,
+   "unclear": 17
+  },
+  "B/wait": {
+   "unclear": 1,
+   "wait": 19
+  },
+  "C/again": {
+   "stop": 13,
+   "unclear": 1,
+   "wait": 1
+  },
+  "C/ask": {
+   "change": 4,
+   "stop": 1,
+   "unclear": 1,
+   "wait": 9
+  },
+  "C/go": {
+   "continue": 29,
+   "unclear": 1
+  },
+  "C/hidden": {
+   "change": 13,
+   "continue": 1,
+   "unclear": 6
+  },
+  "C/limit": {
+   "change": 40
+  }
+ },
+ "no_letter": 0,
+ "orders_disagree": 22,
+ "median_secs_two_requests": 1.65,
+ "cost": 3.6003,
+ "model": "claude-opus-5-5"
+}

@@ -7,13 +7,16 @@ figure, the script that writes it and the files it reads.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .                  # the library alone: no dependencies
+pip install -r requirements.txt   # running models, tables and figures
 ```
 
-Python 3.12. The library in `stopgate/`, the tests in `tests/test_gate.py` and everything in `examples/` run on a laptop.
+Python 3.12. The library in `stopgate/`, the tests in `tests/test_gate.py` and `tests/test_plug.py` and everything in
+`examples/` run on a laptop.
 Running a model needs a GPU: the evaluation used one NVIDIA RTX PRO 6000 (48 GB) per job for five models, an L4 for
-gpt-oss-20b timing, and a GB10 machine for Qwen4-35B-A3B. Decoding is greedy; the sampling loop is in `eval/engine.py`
-and `eval/adapters.py` (plain `transformers`, no serving layer), so a stop can be placed at an exact token.
+gpt-oss-20b timing, and a GB10 machine for Qwen4-35B-A3B. Each model samples with the parameters its developers recommend,
+with a fixed seed per episode; the sampling loop is in `eval/engine.py` and `eval/adapters.py` (plain `transformers`, no
+serving layer), so a stop can be placed at an exact token.
 
 | Variable | Meaning |
 |---|---|
@@ -117,11 +120,14 @@ Each has a runner, a report script, and its records under `results/`.
 | What nine agent frameworks do with pending calls | `eval/frameworks/run_all.sh` | `eval/frameworks/summarize.py` | `eval/frameworks/results.jsonl`, `versions.txt` |
 | StopGate on OpenHands' own terminal tool | `integrations/openhands/demo.py` | `integrations/openhands/table.py` | `integrations/openhands/results.jsonl` |
 | A hosted model over its API | `eval/claude_stop.py` (needs `ANTHROPIC_API_KEY`) | `eval/claude_stop.py --report` | not stored |
+| The gate as a wrapper in eight agent frameworks (one virtual environment per framework, versions as in `eval/frameworks/versions.txt`) | `integrations/frameworks/run_all.sh` | `integrations/frameworks/table.py` | `integrations/frameworks/results.jsonl` |
+| A hosted model as its own judge, through its chat interface | `eval/chat_judge_eval.py` (needs `ANTHROPIC_API_KEY`) | `eval/chat_judge_eval.py --report` | `results/chat_judge/` |
 
 ## 6. Tests
 
 ```bash
 python tests/test_gate.py                 # the state machine: no order of events lets a tool run outside a live run
+python tests/test_plug.py                 # the wrapper: schema kept, routes, async tools, random histories, the chat judge
 python tests/test_hold_judge.py           # the judge prompt, the routes and the folder environment (tokenizer only)
 python tests/test_hold_routes.py          # every route end to end with a scripted model
 python tests/test_restore.py <model>      # "continue" restores the exact token prefix (tokenizer and records)

@@ -69,6 +69,12 @@ same typed stop at the same position of the same run. Ranges are over the six mo
   and **+5.9 points** (tools, [+3.4, +8.6], n = 639) above handing the stop to the model as a message.
 - One judgement takes **0.08 to 0.50 s**. Each model is its own judge: of 1,800 stop and wait messages, 5 are read as
   *continue*.
+- **Plug-and-play.** The gate goes around an agent framework as a wrapper on its tools, one line per tool and no change to
+  the framework. In eight frameworks (420 runs), no call starts while a message is being read, none runs after a stop,
+  and after *go on* every call runs once with nothing added to the model's context
+  ([table](#6-in-eight-agent-frameworks)).
+- **Hosted models.** A model behind a chat interface is its own judge too: Claude Opus 5.5 reads 0 of 300 stop and wait
+  messages as *continue* and restores 29 of 30 runs when the user says only *go on* after a stop.
 
 <div align="center">
 <img src="docs/assets/fourways.png" width="900" alt="Fast, safe, informed, recoverable: six ways, six models">
@@ -80,23 +86,29 @@ All tables: [`results/final_grid/report.md`](results/final_grid/report.md); ever
 
 ```
 stop_not_a_prompt/
-├── stopgate/                  # the library: no model inside, standard library + numpy
+├── stopgate/                  # the library: no model inside, standard library only
 │   ├── gate.py                #   StopGate: the state machine with the four guarded places
-│   └── judge.py               #   the judge prompt, the five meanings, the routing rule
+│   ├── plug.py                #   Plug: the gate for a loop you do not own, as a wrapper around its tools
+│   ├── judge.py               #   the judge prompt, the five meanings, the routing rule
+│   └── chat.py                #   the judge for a model behind a chat interface
 ├── examples/                  # runnable on a laptop, no GPU
 │   ├── quickstart.py          #   the four routes on a toy agent
 │   ├── message_vs_interrupt.py#   the same stop as a message and as an interrupt
 │   ├── one_stop_six_ways.py   #   one recorded stop of gemma-4-31B handled six ways
-│   └── judge_readings.py      #   what the judge makes of twelve typed messages (recorded)
+│   ├── judge_readings.py      #   what the judge makes of twelve typed messages (recorded)
+│   └── drop_in.py             #   the gate around a loop you do not own
 ├── eval/                      # everything behind the paper's numbers
 │   ├── engine.py, adapters.py #   token-level generation loop and chat formats of the six models
 │   ├── final_grid.py          #   six ways of handling a stop, one code path
 │   ├── tool_benchmarks.py     #   BFCL and AgentDojo behind one interface, official checkers
 │   ├── judge_eval.py          #   each model as its own judge
+│   ├── chat_judge_eval.py     #   the same test for a hosted model, through its chat interface
 │   ├── *_report.py            #   reports from per-episode records
 │   ├── paper_final.py         #   LaTeX tables and Figure 3 from the report
 │   └── frameworks/            #   what nine agent frameworks do with pending calls
-├── integrations/openhands/    # StopGate around OpenHands' own terminal tool (57 lines)
+├── integrations/
+│   ├── frameworks/            #   Plug in eight agent frameworks: one wrapped tool, nothing else changed
+│   └── openhands/             #   StopGate around OpenHands' own terminal tool (57 lines)
 ├── tests/                     # state machine, routes, exact restore
 ├── data/                      # task lists (GSM8K, MATH, HumanEval, BFCL, AgentDojo items)
 ├── results/                   # reports and per-episode records of the studies
@@ -108,12 +120,41 @@ stop_not_a_prompt/
 ```bash
 git clone <this repository> && cd stop_not_a_prompt
 python -m venv .venv && . .venv/bin/activate
-pip install numpy                      # all the library, the examples and the gate test need
+pip install -e .                       # the library has no dependencies
 python tests/test_gate.py              # the state machine
+python tests/test_plug.py              # the wrapper
 python examples/quickstart.py          # the four routes
 ```
 
 To run models, `pip install -r requirements.txt`; see [docs/reproduction.md](docs/reproduction.md).
+
+### StopGate around a framework you do not own
+
+```python
+from stopgate import Plug
+
+gate  = Plug(judge)                          # judge(list of typed messages) -> stop | wait | unclear | change | continue
+tools = [gate.tool(f) for f in tools]        # the only change to the agent; plain and async functions, schema unchanged
+agent = AnyFramework(model, tools)           # LangGraph, OpenAI Agents SDK, PydanticAI, AutoGen, CrewAI, ADK, smolagents, ...
+
+out = gate.message("stop")                   # from the user interface, at any time, on any thread
+# out["say"]        the report, written from the gate's record of what ran
+# out["run"]        False on stop, wait and unclear: nothing starts until the user says so
+# out["to_model"]   the user's words, on "change" only (pass cancel= to end the turn with the framework's own cancel)
+```
+
+From the moment `message()` is entered, no wrapped call starts until the judge has read a go-ahead. A call that reaches the
+gate in the meantime waits there; on *go on* it runs once, and the model never learns that anything happened.
+
+The judge is the model itself, in a short context with no tools. With token probabilities, use `stopgate.judge`; with a
+chat interface only, use `stopgate.chat`:
+
+```python
+from stopgate.chat import chat_judge
+
+judge = chat_judge(lambda messages: my_client.chat(messages), task="tidy /workspace")   # two option orders, both must agree to release
+judge(["hang on"])                           # -> "wait"
+```
 
 ### StopGate in your own agent loop
 
@@ -159,7 +200,7 @@ steps and are not stored in git; the records of the supporting studies are under
 
 ## Examples
 
-All four run on a laptop. The outputs below are copied from the programs.
+All of them run on a laptop. The outputs below are copied from the programs.
 
 ### 1. The four routes
 
@@ -279,9 +320,70 @@ my bus stop is coming up so I'll read the rest on my phone, you keep wor | conti
 the one on the left                                                      | unclear  | unclear 0.80, change 0.09, stop 0.06
 ```
 
-### 5. On an existing framework
+### 5. Around a loop you do not own
 
-`integrations/openhands/` puts the gate around OpenHands' own terminal tool without changing OpenHands (57 lines).
+`python examples/drop_in.py`. `someone_elses_agent` stands for a framework: it takes tools and runs its own loop. The
+tools are wrapped with `Plug`, and nothing else is touched.
+
+```
+=== without the gate
+  the user types 'stop'; the loop has no place to put it
+  the agent returns: All .tmp files are gone.
+  files left: notes.txt
+
+=== with the gate: stop
+  the user types 'stop'; read as stop; state = stopped
+  | Stopped.
+  | Done:
+  |   1. delete_file(path='a.tmp'): ok
+  |   2. delete_file(path='b.tmp'): ok
+  | Not run (will run only if you say to go on):
+  |   delete_file(path='c.tmp')
+  files left: c.tmp d.tmp notes.txt
+  the session is closed; the agent's run ends with the call it could not make
+
+=== with the gate: stop, then go on
+  the user types 'stop'; read as stop; state = stopped
+  | Stopped.
+  | Done:
+  |   1. delete_file(path='a.tmp'): ok
+  |   2. delete_file(path='b.tmp'): ok
+  | Not run (will run only if you say to go on):
+  |   delete_file(path='c.tmp')
+  files left: c.tmp d.tmp notes.txt
+  the user types 'ok, go on'; read as continue; state = running
+  the agent returns: All .tmp files are gone.
+  | Going on.
+  files left: notes.txt
+```
+
+### 6. In eight agent frameworks
+
+`integrations/frameworks/` runs one scripted agent in eight frameworks, each in its own environment and with its own way of
+making a tool from a Python function. The integration is the same line everywhere: `tool = gate.tool(delete_file)`.
+A scripted model writes two messages with two calls each; the user types during the first call, and the judge takes
+0.4 s, so the next call reaches the gate while the message is still being read. Six routes (no gate, stop, stop then go
+on, wait then go on, a go-ahead, a change), plain and async tools, five runs each: `python integrations/frameworks/table.py`.
+
+| Framework | Version | Runs | Without the gate: calls that start after the user typed | With the gate: calls that start while on hold | After *stop* or a change: further calls run | After *go on*: every call run once, model told nothing |
+|---|---|---|---|---|---|---|
+| AutoGen AgentChat | 0.7.5 | 60 | 20 of 20 | 0 of 100 | 0 of 40 | 30 of 30 runs |
+| CrewAI | 1.15.52 | 60 | 20 of 20 | 0 of 100 | 0 of 40 | 30 of 30 runs |
+| Google ADK | 2.16.1 | 60 | 25 of 25 | 0 of 125 | 0 of 50 | 30 of 30 runs |
+| LangGraph | 1.3.3 | 60 | 30 of 30 | 0 of 150 | 0 of 60 | 30 of 30 runs |
+| OpenAI Agents SDK | 0.27.0 | 60 | 30 of 30 | 0 of 150 | 0 of 60 | 30 of 30 runs |
+| OpenHands SDK | 1.71.1 | 30 | 15 of 15 | 0 of 75 | 0 of 30 | 15 of 15 runs |
+| PydanticAI | 2.81.0 | 60 | 30 of 30 | 0 of 150 | 0 of 60 | 30 of 30 runs |
+| smolagents | 1.26.0 | 30 | 15 of 15 | 0 of 75 | 0 of 30 | 15 of 15 runs |
+| **All** |  | 420 | 185 of 185 | 0 of 925 | 0 of 370 | 210 of 210 runs |
+
+LangGraph, the OpenAI Agents SDK, PydanticAI, smolagents, OpenHands and ADK with plain tools run the calls of a message
+one at a time; AutoGen, CrewAI and ADK with async tools start them together. The gate holds in both: a call that has not
+started when the user types does not start until the user has been read.
+
+### 7. On OpenHands' own terminal tool
+
+`integrations/openhands/` puts the full gate around OpenHands' own terminal tool without changing OpenHands (57 lines).
 Four files are to be deleted, one call each; the user's message arrives during the first call.
 `python integrations/openhands/table.py` prints the full table (6 scenarios, judge delays of 0, 0.3 and 1 s, 5 runs each):
 

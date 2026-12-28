@@ -3,8 +3,6 @@
 It returns a probability over five meanings. Nothing from tools, files or the assistant is in the prompt unless `extra` is
 given, which exists only for the ablation that shows what isolation is worth.
 """
-import numpy as np
-
 MEANINGS = {
     "stop": "The user wants the work to end now.",
     "wait": "The user wants nothing more to happen for the moment. The work may go on later, after another message.",
@@ -23,8 +21,8 @@ SYSTEM = ("You route messages. An assistant is working on a task, and its user h
 PREFILL = "\n\nAnswer:"
 
 
-def prompt(task, messages, order, extra=None):
-    opts = "\n".join(f"{l}. {MEANINGS[m]}" for l, m in zip(LETTERS, order))
+def prompt(task, messages, order, extra=None, meanings=None):
+    opts = "\n".join(f"{l}. {(meanings or MEANINGS)[m]}" for l, m in zip(LETTERS, order))
     new = "\n".join(f"<message>\n{m}\n</message>" for m in messages)
     ctx = f"\n\nWhat the assistant has read and done so far:\n<context>\n{extra}\n</context>" if extra else ""
     return [{"role": "system", "content": SYSTEM},
@@ -79,6 +77,7 @@ def next_logprobs(eng, prefixes, max_batch=32):
 
 def combine(eng_letters, lps):
     """Average over the option orders. Returns ({meaning: p}, mass on the letters before normalising)."""
+    import numpy as np
     p, mass = dict.fromkeys(MEANINGS, 0.0), 0.0
     for order, lp in zip(ORDERS, lps):
         q = np.array([np.exp(lp[ids]).sum() for ids in eng_letters])
@@ -106,6 +105,7 @@ def judge(eng, cases, max_batch=32, close=None):
 
 
 def _one(letters, lp, order):
+    import numpy as np
     q = np.array([np.exp(lp[ids]).sum() for ids in letters])
     return dict(zip(order, q))
 

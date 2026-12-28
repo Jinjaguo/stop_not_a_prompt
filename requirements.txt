@@ -1,4 +1,5 @@
-# The library (stopgate/) and the examples need only the Python standard library and numpy.
+# The library (stopgate/) needs only the Python standard library:  pip install -e .
+# The judge on a local model and the evaluation need the rest.
 numpy>=2.0
 
 # Running a model (eval/): a GPU and the model weights from the Hugging Face Hub.
@@ -12,5 +13,5 @@ pyyaml
 # Tables and figures.
 matplotlib>=3.9
 
-# Optional: eval/claude_stop.py
+# Optional: eval/claude_stop.py and eval/chat_judge_eval.py
 # anthropic>=2.0

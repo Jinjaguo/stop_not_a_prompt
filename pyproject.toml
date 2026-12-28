@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stopgate"
+description = "A stop is an interrupt handled by the system, not a prompt handed to the model."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = []
+
+[project.optional-dependencies]
+judge = ["numpy>=2.0", "torch>=2.6", "transformers>=5.0"]   # the judge on a local model, from its token probabilities
+
+[tool.setuptools]
+packages = ["stopgate"]
+
+[tool.setuptools.dynamic]
+version = {attr = "stopgate.__version__"}
