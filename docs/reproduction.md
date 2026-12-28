@@ -102,6 +102,7 @@ can be regenerated from a fresh clone.
 | Table on the model as its own judge | `eval/paper_final.py` | report Table 10 |
 | Appendix: seconds, reasoning, tools | `eval/paper_final.py` | report Tables 1-5 |
 | Appendix: nine agent frameworks | `eval/framework_table.py` | `eval/frameworks/results.jsonl` |
+| Appendix: the gate as a tool wrapper in eight frameworks | `integrations/frameworks/table.py --tex <file>` | `integrations/frameworks/results.jsonl` |
 | Appendix: stop in the stream vs. as a new turn | `eval/paper_tables_early.py` | `results/stream_vs_turn/summaries/` |
 
 ## 5. Supporting studies
