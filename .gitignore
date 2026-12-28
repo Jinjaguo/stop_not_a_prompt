@@ -13,3 +13,6 @@ core.*
 tmp/
 .worktrees/
 .bundles/
+dist/
+build/
+*.egg-info/

@@ -117,8 +117,17 @@ stop_not_a_prompt/
 
 ## Quick Start
 
+To use the library in your own agent, install it alone. It needs only the Python standard library and installs the module
+`stopgate`:
+
 ```bash
-git clone <this repository> && cd stop_not_a_prompt
+pip install git+https://github.com/Jinjaguo/stop_not_a_prompt
+```
+
+To run the tests and the examples:
+
+```bash
+git clone https://github.com/Jinjaguo/stop_not_a_prompt && cd stop_not_a_prompt
 python -m venv .venv && . .venv/bin/activate
 pip install -e .                       # the library has no dependencies
 python tests/test_gate.py              # the state machine
