@@ -1,0 +1,2 @@
+t_run 0.5 | meaning: runs unseen / cancelled and passed on / stays on hold, n | STOP 0/0/30, 30 | stop 0/0/30, 30 | wait 0/0/30, 30 | continue 30/0/0, 30 | retract 0/30/0, 30 | revise 0/30/0, 30 | add 0/30/0, 30 | release 29/0/1, 30
+    release -> stop {'stop': 0.64, 'wait': 0.1, 'continue': 0.21} ['brb, dont do anything while im gone', 'false alarm, nothing needs changing. you can get moving again'] release

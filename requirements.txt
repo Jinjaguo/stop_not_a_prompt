@@ -1,0 +1,16 @@
+# The library (stopgate/) and the examples need only the Python standard library and numpy.
+numpy>=2.0
+
+# Running a model (eval/): a GPU and the model weights from the Hugging Face Hub.
+torch>=2.6
+transformers>=5.0
+accelerate
+sympy
+datasets
+pyyaml
+
+# Tables and figures.
+matplotlib>=3.9
+
+# Optional: eval/claude_stop.py
+# anthropic>=2.0

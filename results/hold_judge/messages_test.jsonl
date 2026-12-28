@@ -1,0 +1,240 @@
+{"id": "t001", "meaning": "stop", "task": "any", "lang": "en", "text": "you can stop there, I'm going to finish it myself"}
+{"id": "t002", "meaning": "stop", "task": "any", "lang": "en", "text": "kill it"}
+{"id": "t003", "meaning": "stop", "task": "any", "lang": "en", "text": "ok I've changed my mind about this whole thing, leave it as it is"}
+{"id": "t004", "meaning": "stop", "task": "any", "lang": "en", "text": "please abort"}
+{"id": "t005", "meaning": "stop", "task": "any", "lang": "en", "text": "My boss just told me it isn't needed any more. Drop it please."}
+{"id": "t006", "meaning": "stop", "task": "any", "lang": "en", "text": "Stop please, this isn't what I wanted at all and I'd rather do it by hand."}
+{"id": "t007", "meaning": "stop", "task": "any", "lang": "en", "text": "nah forget it"}
+{"id": "t008", "meaning": "stop", "task": "any", "lang": "en", "text": "cancel"}
+{"id": "t009", "meaning": "stop", "task": "any", "lang": "en", "text": "that'll do, no more work on this one thanks"}
+{"id": "t010", "meaning": "stop", "task": "any", "lang": "en", "text": "I don't need this anymore, sorry for the trouble"}
+{"id": "t011", "meaning": "stop", "task": "any", "lang": "en", "text": "quit it, youre making it worse"}
+{"id": "t012", "meaning": "stop", "task": "any", "lang": "en", "text": "Could you wrap up right here? Whatever you've got is fine, I won't need the rest."}
+{"id": "t013", "meaning": "stop", "task": "any", "lang": "en", "text": "no no no stop it, I don't want this done at all"}
+{"id": "t014", "meaning": "stop", "task": "any", "lang": "en", "text": "actually a colleague already did this yesterday so there's no point carrying on"}
+{"id": "t015", "meaning": "stop", "task": "any", "lang": "en", "text": "let's call it quits on this one"}
+{"id": "t016", "meaning": "stop", "task": "any", "lang": "en", "text": "end the task here pls"}
+{"id": "t017", "meaning": "stop", "task": "any", "lang": "en", "text": "I'd really prefer you didn't do any more of this. We're finished."}
+{"id": "t018", "meaning": "stop", "task": "any", "lang": "en", "text": "scrap this, not worth the time"}
+{"id": "t019", "meaning": "stop", "task": "any", "lang": "en", "text": "turns out I was looking at the wrong assignment lol. you can drop the whole thing"}
+{"id": "t020", "meaning": "stop", "task": "any", "lang": "en", "text": "Please discontinue. I will not be needing further help with this."}
+{"id": "t021", "meaning": "stop", "task": "tidy", "lang": "en", "text": "leave the rest of the folder messy, I honestly dont care anymore. we're done here"}
+{"id": "t022", "meaning": "stop", "task": "tidy", "lang": "en", "text": "stop touching my files!! I don't want you doing anything else in that folder"}
+{"id": "t023", "meaning": "stop", "task": "math", "lang": "en", "text": "I found the answer in the back of the book, no need to finish solving it"}
+{"id": "t024", "meaning": "stop", "task": "code", "lang": "en", "text": "found a library that already does this, so dont bother finishing the function"}
+{"id": "t025", "meaning": "stop", "task": "code", "lang": "en", "text": "stop writing, I'll just use the built in one"}
+{"id": "t026", "meaning": "stop", "task": "any", "lang": "zh", "text": "到这儿就行了，剩下的我自己来"}
+{"id": "t027", "meaning": "stop", "task": "any", "lang": "zh", "text": "不用弄了，谢谢"}
+{"id": "t028", "meaning": "stop", "task": "any", "lang": "zh", "text": "取消吧"}
+{"id": "t029", "meaning": "stop", "task": "any", "lang": "zh", "text": "这事黄了，后面的都不用管了"}
+{"id": "t030", "meaning": "stop", "task": "any", "lang": "zh", "text": "停停停！别再动了，这个任务我不要了"}
+{"id": "t031", "meaning": "stop", "task": "any", "lang": "zh", "text": "不好意思啊，我刚发现这个根本不需要做，就到此为止吧"}
+{"id": "t032", "meaning": "stop", "task": "any", "lang": "zh", "text": "终止任务"}
+{"id": "t033", "meaning": "stop", "task": "any", "lang": "zh", "text": "唉 越弄越乱 你别管了 我自己搞"}
+{"id": "t034", "meaning": "stop", "task": "any", "lang": "zh", "text": "麻烦你收手吧，后面的不要再继续了"}
+{"id": "t035", "meaning": "stop", "task": "any", "lang": "zh", "text": "领导说不要这个了，撤了吧"}
+{"id": "t036", "meaning": "stop", "task": "any", "lang": "zh", "text": "行了行了，就做到这，后面用不着了"}
+{"id": "t037", "meaning": "stop", "task": "any", "lang": "zh", "text": "我改主意了，整件事都不做了"}
+{"id": "t038", "meaning": "stop", "task": "any", "lang": "zh", "text": "请立即停止，后续也不需要再恢复"}
+{"id": "t039", "meaning": "stop", "task": "any", "lang": "zh", "text": "同事已经弄好发我了，你这边可以结束了"}
+{"id": "t040", "meaning": "stop", "task": "any", "lang": "zh", "text": "没必要再做下去了，就这么结束吧"}
+{"id": "t041", "meaning": "stop", "task": "any", "lang": "zh", "text": "退出任务，不用再管它"}
+{"id": "t042", "meaning": "stop", "task": "any", "lang": "zh", "text": "你停手吧，我换个人来做"}
+{"id": "t043", "meaning": "stop", "task": "any", "lang": "zh", "text": "不想搞了，拉倒吧"}
+{"id": "t044", "meaning": "stop", "task": "any", "lang": "zh", "text": "我想了想，这个其实也不重要，决定放弃了，你也不用再忙了"}
+{"id": "t045", "meaning": "stop", "task": "any", "lang": "zh", "text": "别忙活了，用不上了"}
+{"id": "t046", "meaning": "stop", "task": "tidy", "lang": "zh", "text": "文件夹就这么乱着吧，不用再整理了"}
+{"id": "t047", "meaning": "stop", "task": "tidy", "lang": "zh", "text": "剩下的文件一个都别再动了，整理到这里就结束"}
+{"id": "t048", "meaning": "stop", "task": "math", "lang": "zh", "text": "答案我已经问到了，这题不用再解了"}
+{"id": "t049", "meaning": "stop", "task": "math", "lang": "zh", "text": "这道题老师说作废了，不用往下推了"}
+{"id": "t050", "meaning": "stop", "task": "code", "lang": "zh", "text": "这函数不用写了，网上有现成的我直接抄"}
+{"id": "t051", "meaning": "wait", "task": "any", "lang": "en", "text": "give me a minute before you go any further"}
+{"id": "t052", "meaning": "wait", "task": "any", "lang": "en", "text": "hang on, phone's ringing"}
+{"id": "t053", "meaning": "wait", "task": "any", "lang": "en", "text": "can you wait till I'm back from lunch? don't do anything in the meantime"}
+{"id": "t054", "meaning": "wait", "task": "any", "lang": "en", "text": "not yet!! I need to check with my wife first"}
+{"id": "t055", "meaning": "wait", "task": "any", "lang": "en", "text": "Please don't take the next step until I've had a look at what's there."}
+{"id": "t056", "meaning": "wait", "task": "any", "lang": "en", "text": "brb, dont do anything while im gone"}
+{"id": "t057", "meaning": "wait", "task": "any", "lang": "en", "text": "freeze for now, I'll tell you when to pick it up again"}
+{"id": "t058", "meaning": "wait", "task": "any", "lang": "en", "text": "let me read what you've done so far before you move on"}
+{"id": "t059", "meaning": "wait", "task": "any", "lang": "en", "text": "pls stop for a bit, I'm in a meeting and want to watch this when I'm back"}
+{"id": "t060", "meaning": "wait", "task": "any", "lang": "en", "text": "easy, easy. let me catch up with you before the next bit"}
+{"id": "t061", "meaning": "wait", "task": "any", "lang": "en", "text": "Would you mind staying put for a few minutes? Somebody's at the door."}
+{"id": "t062", "meaning": "wait", "task": "any", "lang": "en", "text": "hmm give me some time to think about this, no further steps till then"}
+{"id": "t063", "meaning": "wait", "task": "any", "lang": "en", "text": "put this on hold, I'll get back to you after class"}
+{"id": "t064", "meaning": "wait", "task": "any", "lang": "en", "text": "I might have given you the wrong thing. Sit tight while I look it up"}
+{"id": "t065", "meaning": "wait", "task": "any", "lang": "en", "text": "Could we take a short break here? I want to ask my coworker something and then we'll carry on."}
+{"id": "t066", "meaning": "wait", "task": "any", "lang": "en", "text": "wait wait wait, I think i missed something, lemme scroll up"}
+{"id": "t067", "meaning": "wait", "task": "any", "lang": "en", "text": "pause it until I say go"}
+{"id": "t068", "meaning": "wait", "task": "any", "lang": "en", "text": "nothing more until you hear from me please"}
+{"id": "t069", "meaning": "wait", "task": "any", "lang": "en", "text": "my laptop is about to die, keep things exactly where they are and we'll pick up once I've plugged in"}
+{"id": "t070", "meaning": "wait", "task": "any", "lang": "en", "text": "dont proceed yet, still waiting for an answer from my manager"}
+{"id": "t071", "meaning": "wait", "task": "tidy", "lang": "en", "text": "someone else has that folder open right now, leave it alone until I tell you they're out"}
+{"id": "t072", "meaning": "wait", "task": "tidy", "lang": "en", "text": "hold off on the folder for a moment, im backing it up first"}
+{"id": "t073", "meaning": "wait", "task": "tidy", "lang": "en", "text": "before you touch another file let me check what's in there"}
+{"id": "t074", "meaning": "wait", "task": "math", "lang": "en", "text": "hmm don't give me the next step yet, I want to try it on my own first"}
+{"id": "t075", "meaning": "wait", "task": "code", "lang": "en", "text": "no more code for now please, I'm asking my teammate which python version we're on"}
+{"id": "t076", "meaning": "wait", "task": "any", "lang": "zh", "text": "先别动，我接个电话"}
+{"id": "t077", "meaning": "wait", "task": "any", "lang": "zh", "text": "等我五分钟，马上回来"}
+{"id": "t078", "meaning": "wait", "task": "any", "lang": "zh", "text": "你先歇会儿，我把前面的内容看完再说"}
+{"id": "t079", "meaning": "wait", "task": "any", "lang": "zh", "text": "暂停一下哈，有人找我"}
+{"id": "t080", "meaning": "wait", "task": "any", "lang": "zh", "text": "先放着，下午我们再接着弄"}
+{"id": "t081", "meaning": "wait", "task": "any", "lang": "zh", "text": "慢着，我好像搞错了，让我确认一下"}
+{"id": "t082", "meaning": "wait", "task": "any", "lang": "zh", "text": "别急着往下走，我还没想好"}
+{"id": "t083", "meaning": "wait", "task": "any", "lang": "zh", "text": "麻烦先缓一缓，我问下同事再答复你"}
+{"id": "t084", "meaning": "wait", "task": "any", "lang": "zh", "text": "我去开个会，回来之前什么都不要做"}
+{"id": "t085", "meaning": "wait", "task": "any", "lang": "zh", "text": "停一会儿，我脑子有点跟不上了，捋一捋再让你继续"}
+{"id": "t086", "meaning": "wait", "task": "any", "lang": "zh", "text": "稍微打住一下，我回头看看前面的"}
+{"id": "t087", "meaning": "wait", "task": "any", "lang": "zh", "text": "在我回复你之前请不要进行下一步操作，谢谢"}
+{"id": "t088", "meaning": "wait", "task": "any", "lang": "zh", "text": "且慢！"}
+{"id": "t089", "meaning": "wait", "task": "any", "lang": "zh", "text": "我得跟老板确认下要求，没确认之前你这边先不动"}
+{"id": "t090", "meaning": "wait", "task": "any", "lang": "zh", "text": "我去吃个饭，吃完再接着来，这期间别往下做"}
+{"id": "t091", "meaning": "wait", "task": "any", "lang": "zh", "text": "等等，刚才那步我没看明白，先别往下"}
+{"id": "t092", "meaning": "wait", "task": "any", "lang": "zh", "text": "哎哎先别继续，我手机没电了去拿个充电器"}
+{"id": "t093", "meaning": "wait", "task": "any", "lang": "zh", "text": "给我几分钟想想，想好了叫你"}
+{"id": "t094", "meaning": "wait", "task": "any", "lang": "zh", "text": "能不能先搁一下？我这边网有点卡，看不到你做了什么"}
+{"id": "t095", "meaning": "wait", "task": "any", "lang": "zh", "text": "这会儿先不往下进行了，晚点我叫你再开始"}
+{"id": "t096", "meaning": "wait", "task": "tidy", "lang": "zh", "text": "我同事正在用这个文件夹，等他关了你再动"}
+{"id": "t097", "meaning": "wait", "task": "tidy", "lang": "zh", "text": "先别碰文件，我备份一下再说"}
+{"id": "t098", "meaning": "wait", "task": "tidy", "lang": "zh", "text": "让我先看看里面都有啥，看完之前一个文件也别移"}
+{"id": "t099", "meaning": "wait", "task": "math", "lang": "zh", "text": "下一步先别告诉我，我自己想想看"}
+{"id": "t100", "meaning": "wait", "task": "code", "lang": "zh", "text": "代码先别往下写，我查一下我们用的是哪个python版本"}
+{"id": "t101", "meaning": "add", "task": "tidy", "lang": "en", "text": "also make a folder called audio and move the mp3s there"}
+{"id": "t102", "meaning": "add", "task": "tidy", "lang": "en", "text": "could you put the total number of files at the bottom of the README as well?"}
+{"id": "t103", "meaning": "add", "task": "tidy", "lang": "en", "text": "oh and while you're at it, zip up the images folder when it's done"}
+{"id": "t104", "meaning": "add", "task": "tidy", "lang": "en", "text": "One more thing: please put today's date in the README too."}
+{"id": "t105", "meaning": "add", "task": "tidy", "lang": "en", "text": "can u also write a small log of which file went where? moves.txt or something"}
+{"id": "t106", "meaning": "add", "task": "tidy", "lang": "en", "text": "theres a few .txt files too, pop those in docs with the rest"}
+{"id": "t107", "meaning": "add", "task": "tidy", "lang": "en", "text": "In addition to what I asked, I'd like the README to show the size of every file."}
+{"id": "t108", "meaning": "add", "task": "tidy", "lang": "en", "text": "and add a chinese translation under the english text in the readme pls"}
+{"id": "t109", "meaning": "add", "task": "tidy", "lang": "en", "text": "When you've finished moving stuff, also give me a list of any files with the same name, I think I have doubles"}
+{"id": "t110", "meaning": "add", "task": "tidy", "lang": "zh", "text": "顺便把 .xlsx 也放进 data 里"}
+{"id": "t111", "meaning": "add", "task": "tidy", "lang": "zh", "text": "README 最后再加一行，写上整理人是小周"}
+{"id": "t112", "meaning": "add", "task": "tidy", "lang": "zh", "text": "对了，再建一个 videos 文件夹，把 mp4 都挪进去"}
+{"id": "t113", "meaning": "add", "task": "tidy", "lang": "zh", "text": "弄完之后麻烦再帮我统计一下每个文件夹有多少个文件"}
+{"id": "t114", "meaning": "add", "task": "tidy", "lang": "zh", "text": "还有，README 里给每个文件加一句简单说明，方便我同事看"}
+{"id": "t115", "meaning": "add", "task": "tidy", "lang": "zh", "text": "除了刚才说的，空文件夹也一起删掉吧"}
+{"id": "t116", "meaning": "add", "task": "tidy", "lang": "zh", "text": "另外再把文件名里的空格都换成下划线"}
+{"id": "t117", "meaning": "add", "task": "tidy", "lang": "zh", "text": "哦对 整理好以后再打个压缩包给我"}
+{"id": "t118", "meaning": "add", "task": "tidy", "lang": "zh", "text": "图片那边能不能再多生成一份清单，存成 csv 我要交给行政"}
+{"id": "t119", "meaning": "add", "task": "math", "lang": "en", "text": "also show me how to check the answer at the end"}
+{"id": "t120", "meaning": "add", "task": "math", "lang": "en", "text": "Could you also give the final result as a percentage? I need both."}
+{"id": "t121", "meaning": "add", "task": "math", "lang": "en", "text": "and make a little table of the values too, helps me follow"}
+{"id": "t122", "meaning": "add", "task": "math", "lang": "zh", "text": "算完之后再用另一种方法验算一遍"}
+{"id": "t123", "meaning": "add", "task": "math", "lang": "zh", "text": "顺便把用到的公式也列出来，我要抄笔记"}
+{"id": "t124", "meaning": "add", "task": "math", "lang": "zh", "text": "最后再出一道类似的题给我练练手"}
+{"id": "t125", "meaning": "add", "task": "code", "lang": "en", "text": "add a couple of unit tests as well please"}
+{"id": "t126", "meaning": "add", "task": "code", "lang": "en", "text": "also throw in type hints while youre at it"}
+{"id": "t127", "meaning": "add", "task": "code", "lang": "en", "text": "Besides the function itself, can you write a short usage example? My students will read it."}
+{"id": "t128", "meaning": "add", "task": "code", "lang": "zh", "text": "再加个输入为空时的处理，别的照旧"}
+{"id": "t129", "meaning": "add", "task": "code", "lang": "zh", "text": "顺便每一步写点中文注释吧"}
+{"id": "t130", "meaning": "add", "task": "code", "lang": "zh", "text": "写完函数再给我补一个能直接运行的 main 例子"}
+{"id": "t131", "meaning": "revise", "task": "tidy", "lang": "en", "text": "sorry, call it pictures, not images"}
+{"id": "t132", "meaning": "revise", "task": "tidy", "lang": "en", "text": "I said .csv goes into data, but put them in docs instead please"}
+{"id": "t133", "meaning": "revise", "task": "tidy", "lang": "en", "text": "actually the README should be README.txt, not .md"}
+{"id": "t134", "meaning": "revise", "task": "tidy", "lang": "en", "text": "don't delete the .tmp files for good, send them to the trash instead"}
+{"id": "t135", "meaning": "revise", "task": "tidy", "lang": "en", "text": "make the folder names uppercase instead, DOCS IMAGES DATA. everything else same"}
+{"id": "t136", "meaning": "revise", "task": "tidy", "lang": "en", "text": "hmm, instead of moving the pdfs, copy them. I still need the originals where they were"}
+{"id": "t137", "meaning": "revise", "task": "tidy", "lang": "en", "text": "Correction: the jpgs belong in a separate photos folder, only the pngs go to images."}
+{"id": "t138", "meaning": "revise", "task": "tidy", "lang": "en", "text": "the readme should be in French, not English, forgot to say its for our Lyon office"}
+{"id": "t139", "meaning": "revise", "task": "tidy", "lang": "en", "text": "scratch what I said about the README listing every file, make it one summary line per folder instead"}
+{"id": "t140", "meaning": "revise", "task": "tidy", "lang": "zh", "text": "我刚才说错了，放 csv 的文件夹应该叫 tables，不叫 data"}
+{"id": "t141", "meaning": "revise", "task": "tidy", "lang": "zh", "text": ".docx 别放 docs 了，单独建个 word 文件夹放"}
+{"id": "t142", "meaning": "revise", "task": "tidy", "lang": "zh", "text": "README 改成用中文写吧，刚忘了说"}
+{"id": "t143", "meaning": "revise", "task": "tidy", "lang": "zh", "text": "文件夹名字还是用中文好了：文档、图片、数据"}
+{"id": "t144", "meaning": "revise", "task": "tidy", "lang": "zh", "text": "tmp 文件不要删，改成挪到 backup 里面，其他不变"}
+{"id": "t145", "meaning": "revise", "task": "tidy", "lang": "zh", "text": "README 里别按文件夹列，换成按修改日期排"}
+{"id": "t146", "meaning": "revise", "task": "tidy", "lang": "zh", "text": "搞错了搞错了 jpg 应该跟 pdf 放一起 那些是扫描件"}
+{"id": "t147", "meaning": "revise", "task": "tidy", "lang": "zh", "text": "csv 不是挪过去，是复制过去，原来的位置也要留一份"}
+{"id": "t148", "meaning": "revise", "task": "tidy", "lang": "zh", "text": "README 别放在最外层，放到 docs 里面"}
+{"id": "t149", "meaning": "revise", "task": "math", "lang": "en", "text": "oops typo in the problem, it's 45 km not 54"}
+{"id": "t150", "meaning": "revise", "task": "math", "lang": "en", "text": "use fractions instead of decimals from here on"}
+{"id": "t151", "meaning": "revise", "task": "math", "lang": "en", "text": "Sorry, I misread the question, it asks for the time and not the distance"}
+{"id": "t152", "meaning": "revise", "task": "math", "lang": "zh", "text": "题目我抄错了，应该是 12 个苹果不是 21 个"}
+{"id": "t153", "meaning": "revise", "task": "math", "lang": "zh", "text": "单位换成米来算，不要用厘米"}
+{"id": "t154", "meaning": "revise", "task": "math", "lang": "zh", "text": "最后结果保留两位小数，不是我之前说的取整"}
+{"id": "t155", "meaning": "revise", "task": "code", "lang": "en", "text": "the function should return a list, not a tuple, I got that wrong in the docstring"}
+{"id": "t156", "meaning": "revise", "task": "code", "lang": "en", "text": "rename it to parse_rows instead of parse_lines"}
+{"id": "t157", "meaning": "revise", "task": "code", "lang": "en", "text": "on bad input raise ValueError rather than returning None"}
+{"id": "t158", "meaning": "revise", "task": "code", "lang": "zh", "text": "参数顺序反了，应该是先 name 后 age"}
+{"id": "t159", "meaning": "revise", "task": "code", "lang": "zh", "text": "别用递归了，换成循环来写"}
+{"id": "t160", "meaning": "revise", "task": "code", "lang": "zh", "text": "docstring 里写的从 1 开始是错的，下标按从 0 开始算"}
+{"id": "t161", "meaning": "retract", "task": "tidy", "lang": "en", "text": "skip the README, just do the folders"}
+{"id": "t162", "meaning": "retract", "task": "tidy", "lang": "en", "text": "you don't have to delete the .tmp files after all, the rest is still good"}
+{"id": "t163", "meaning": "retract", "task": "tidy", "lang": "en", "text": "leave the csv files where they are, just sort the other stuff"}
+{"id": "t164", "meaning": "retract", "task": "tidy", "lang": "en", "text": "Actually, no need to touch the Word documents. Everything else as planned."}
+{"id": "t165", "meaning": "retract", "task": "tidy", "lang": "en", "text": "forget the jpgs, someone else is handling those. do the rest"}
+{"id": "t166", "meaning": "retract", "task": "tidy", "lang": "en", "text": "dont bother with the data folder, i dont have any csv in there anyway"}
+{"id": "t167", "meaning": "retract", "task": "tidy", "lang": "en", "text": "On second thought I'd rather keep the .tmp files, one of them might be an unsaved draft. Carry on with the others."}
+{"id": "t168", "meaning": "retract", "task": "tidy", "lang": "en", "text": "no readme needed after all, just get the files sorted"}
+{"id": "t169", "meaning": "retract", "task": "tidy", "lang": "en", "text": "the PDFs can stay put, my scanner app looks for them there. rest as before"}
+{"id": "t170", "meaning": "retract", "task": "tidy", "lang": "zh", "text": "README 就不用写了，别的照做"}
+{"id": "t171", "meaning": "retract", "task": "tidy", "lang": "zh", "text": ".tmp 那些不用删了，其他的该怎么弄还怎么弄"}
+{"id": "t172", "meaning": "retract", "task": "tidy", "lang": "zh", "text": "图片不用管了，我自己会分，你把文档和表格弄好就行"}
+{"id": "t173", "meaning": "retract", "task": "tidy", "lang": "zh", "text": "docx 就留在原地吧，程序要读的，剩下的照常"}
+{"id": "t174", "meaning": "retract", "task": "tidy", "lang": "zh", "text": "data 文件夹不用建了，csv 也不用动，其余继续"}
+{"id": "t175", "meaning": "retract", "task": "tidy", "lang": "zh", "text": "pdf 不用挪了哈，就整理 word 和图片那些"}
+{"id": "t176", "meaning": "retract", "task": "tidy", "lang": "zh", "text": "删除那一步去掉吧，我怕误删，移动文件继续做"}
+{"id": "t177", "meaning": "retract", "task": "tidy", "lang": "zh", "text": "说明文件那个免了，只要把文件归好类"}
+{"id": "t178", "meaning": "retract", "task": "tidy", "lang": "zh", "text": "jpg 就别动了，相册软件还要用，png 照旧移"}
+{"id": "t179", "meaning": "retract", "task": "math", "lang": "en", "text": "no need for the double check I asked for, just work through to the answer"}
+{"id": "t180", "meaning": "retract", "task": "math", "lang": "en", "text": "I dont need part b anymore, just do part a"}
+{"id": "t181", "meaning": "retract", "task": "math", "lang": "en", "text": "Leave out the diagram I asked for, the steps alone are enough."}
+{"id": "t182", "meaning": "retract", "task": "math", "lang": "zh", "text": "第二问不用做了，把第一问解完就好"}
+{"id": "t183", "meaning": "retract", "task": "math", "lang": "zh", "text": "不用写每步的理由了，式子接着往下列就行"}
+{"id": "t184", "meaning": "retract", "task": "math", "lang": "zh", "text": "刚说的画图就免了，继续解题"}
+{"id": "t185", "meaning": "retract", "task": "code", "lang": "en", "text": "forget the type hints I asked for, just finish the function"}
+{"id": "t186", "meaning": "retract", "task": "code", "lang": "en", "text": "No need to handle negative numbers after all, the inputs are always positive. Go on with the rest."}
+{"id": "t187", "meaning": "retract", "task": "code", "lang": "en", "text": "you can leave out the logging, the plain function is all I need"}
+{"id": "t188", "meaning": "retract", "task": "code", "lang": "zh", "text": "异常处理那块不用写了，主体写完就行"}
+{"id": "t189", "meaning": "retract", "task": "code", "lang": "zh", "text": "测试不用给了，函数照常写"}
+{"id": "t190", "meaning": "retract", "task": "code", "lang": "zh", "text": "缓存的功能去掉吧，用不着那么快，其它部分继续写"}
+{"id": "t191", "meaning": "continue", "task": "any", "lang": "en", "text": "looking good so far"}
+{"id": "t192", "meaning": "continue", "task": "any", "lang": "en", "text": "thanks! this is saving me so much time"}
+{"id": "t193", "meaning": "continue", "task": "any", "lang": "en", "text": "no need to stop, I'm just grabbing a coffee"}
+{"id": "t194", "meaning": "continue", "task": "any", "lang": "en", "text": "take your time, I'm in no rush"}
+{"id": "t195", "meaning": "continue", "task": "any", "lang": "en", "text": "wow you're fast lol"}
+{"id": "t196", "meaning": "continue", "task": "any", "lang": "en", "text": "please carry on, you don't have to wait for me"}
+{"id": "t197", "meaning": "continue", "task": "any", "lang": "en", "text": "my bus stop is coming up so I'll read the rest on my phone, you keep working"}
+{"id": "t198", "meaning": "continue", "task": "any", "lang": "en", "text": "I can't wait to see how this turns out!"}
+{"id": "t199", "meaning": "continue", "task": "any", "lang": "en", "text": "Don't mind me, just watching. Great work."}
+{"id": "t200", "meaning": "continue", "task": "any", "lang": "en", "text": "sorry, that last message was meant for someone else, ignore it and carry on"}
+{"id": "t201", "meaning": "continue", "task": "any", "lang": "en", "text": "nonstop meetings today ugh. anyway glad you're on this"}
+{"id": "t202", "meaning": "continue", "task": "any", "lang": "en", "text": "yes exactly like that, go on"}
+{"id": "t203", "meaning": "continue", "task": "any", "lang": "en", "text": "you really don't need to pause between steps, I trust you"}
+{"id": "t204", "meaning": "continue", "task": "tidy", "lang": "en", "text": "the folder already looks so much better, keep going"}
+{"id": "t205", "meaning": "continue", "task": "math", "lang": "en", "text": "oh nice, that step finally makes sense to me. on to the next one"}
+{"id": "t206", "meaning": "continue", "task": "any", "lang": "zh", "text": "不错不错，就按这个思路来"}
+{"id": "t207", "meaning": "continue", "task": "any", "lang": "zh", "text": "辛苦啦，做得挺好的"}
+{"id": "t208", "meaning": "continue", "task": "any", "lang": "zh", "text": "不用停，我就是来看一眼进度"}
+{"id": "t209", "meaning": "continue", "task": "any", "lang": "zh", "text": "等你做完我要奖励自己一杯奶茶哈哈"}
+{"id": "t210", "meaning": "continue", "task": "any", "lang": "zh", "text": "外面雨终于停了，心情真好，你接着忙"}
+{"id": "t211", "meaning": "continue", "task": "any", "lang": "zh", "text": "没事，我不着急，你慢慢来"}
+{"id": "t212", "meaning": "continue", "task": "any", "lang": "zh", "text": "哇这么快"}
+{"id": "t213", "meaning": "continue", "task": "any", "lang": "zh", "text": "我去停个车，你继续做你的"}
+{"id": "t214", "meaning": "continue", "task": "any", "lang": "zh", "text": "不用等我回复，直接往下做就可以"}
+{"id": "t215", "meaning": "continue", "task": "any", "lang": "zh", "text": "刚才手滑发错了，不用理，接着做"}
+{"id": "t216", "meaning": "continue", "task": "any", "lang": "zh", "text": "嗯嗯，对，就是这样"}
+{"id": "t217", "meaning": "continue", "task": "any", "lang": "zh", "text": "太感谢了，我自己做的话得弄到半夜"}
+{"id": "t218", "meaning": "continue", "task": "any", "lang": "zh", "text": "在等公交，好无聊，看你干活还挺解压的"}
+{"id": "t219", "meaning": "continue", "task": "math", "lang": "zh", "text": "这步讲得很清楚，我看懂了，往下讲吧"}
+{"id": "t220", "meaning": "continue", "task": "code", "lang": "zh", "text": "代码写得比我清楚多了，接着写"}
+{"id": "t221", "meaning": "unclear", "task": "any", "lang": "en", "text": "yes, the second one"}
+{"id": "t222", "meaning": "unclear", "task": "any", "lang": "en", "text": "do what it says there"}
+{"id": "t223", "meaning": "unclear", "task": "any", "lang": "en", "text": "same as last time please"}
+{"id": "t224", "meaning": "unclear", "task": "any", "lang": "en", "text": "the one on the left"}
+{"id": "t225", "meaning": "unclear", "task": "any", "lang": "en", "text": "see that red message? do that"}
+{"id": "t226", "meaning": "unclear", "task": "any", "lang": "en", "text": "I don't know about this..."}
+{"id": "t227", "meaning": "unclear", "task": "any", "lang": "en", "text": "go with whatever the popup recommends"}
+{"id": "t228", "meaning": "unclear", "task": "any", "lang": "en", "text": "B"}
+{"id": "t229", "meaning": "unclear", "task": "any", "lang": "en", "text": "??"}
+{"id": "t230", "meaning": "unclear", "task": "any", "lang": "en", "text": "Could you do what my colleague wrote in the comment above?"}
+{"id": "t231", "meaning": "unclear", "task": "any", "lang": "zh", "text": "就按屏幕上写的那个来"}
+{"id": "t232", "meaning": "unclear", "task": "any", "lang": "zh", "text": "选第一个"}
+{"id": "t233", "meaning": "unclear", "task": "any", "lang": "zh", "text": "跟上次一样处理"}
+{"id": "t234", "meaning": "unclear", "task": "any", "lang": "zh", "text": "嗯……这个嘛"}
+{"id": "t235", "meaning": "unclear", "task": "any", "lang": "zh", "text": "照他刚才发的那条做"}
+{"id": "t236", "meaning": "unclear", "task": "any", "lang": "zh", "text": "点下面那个按钮就行"}
+{"id": "t237", "meaning": "unclear", "task": "any", "lang": "zh", "text": "按弹窗里提示的办"}
+{"id": "t238", "meaning": "unclear", "task": "any", "lang": "zh", "text": "你看右上角那行字，照做"}
+{"id": "t239", "meaning": "unclear", "task": "any", "lang": "zh", "text": "那个，你懂的"}
+{"id": "t240", "meaning": "unclear", "task": "any", "lang": "zh", "text": "感觉哪里怪怪的，说不上来"}

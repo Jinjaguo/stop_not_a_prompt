@@ -1,0 +1,114 @@
+transformers 5.27.1 torch 2.11.0+cu128
+AutoModelForCausalLM failed: ValueError("Unrecognized configuration class <class 'transformers.models.mistral3.configuration_mistral3.Mistral3Config'> for this kind of AutoModel: AutoModelForCausalLM.\nModel type should be one of GPT2Config, AfmoeConfig, ApertusConfig, Apertus1p5TextConfig, ArceeConfig, AriaTextConfig, AXK1Conf
+Loading weights:   0%|          | 0/585 [00:00<?, ?it/s]Loading weights:   0%|          | 1/585 [00:00<02:32,  3.82it/s]Loading weights:   0%|          | 2/585 [00:00<02:33,  3.81it/s]Loading weights:   1%|          | 6/585 [00:00<00:46, 12.51it/s]Loading weights:   2%|▏         | 14/585 [00:00<00:20, 28.17it/s]Loading weights:   4%|▍         | 24/585 [00:00<00:12, 44.05it/s]Loading weights:   6%|▌         | 33/585 [00:00<00:10, 52.77it/s]Loading weights:   7%|▋         | 42/585 [00:01<00:09, 58.92it/s]Loading weights:   9%|▊         | 51/585 [00:01<00:08, 63.53it/s]Loading weights:  10%|█         | 60/585 [00:01<00:07, 66.50it/s]Loading weights:  12%|█▏        | 69/585 [00:01<00:07, 68.60it/s]Loading weights:  13%|█▎        | 78/585 [00:01<00:07, 70.07it/s]Loading weights:  15%|█▍        | 87/585 [00:01<00:06, 71.34it/s]Loading weights:  16%|█▋        | 96/585 [00:01<00:06, 72.26it/s]Loading weights:  18%|█▊        | 105/585 [00:01<00:06, 72.76it/s]Loading weights:  19%|█▉        | 113/585 [00:02<00:06, 74.61it/s]Loading weights:  21%|██        | 122/585 [00:02<00:06, 74.14it/s]Loading weights:  22%|██▏       | 131/585 [00:02<00:06, 73.78it/s]Loading weights:  24%|██▍       | 140/585 [00:02<00:06, 73.66it/s]Loading weights:  25%|██▌       | 149/585 [00:02<00:05, 73.54it/s]Loading weights:  27%|██▋       | 158/585 [00:02<00:05, 73.52it/s]Loading weights:  29%|██▊       | 167/585 [00:02<00:05, 73.45it/s]Loading weights:  30%|███       | 176/585 [00:02<00:05, 73.28it/s]Loading weights:  31%|███▏      | 184/585 [00:03<00:05, 74.71it/s]Loading weights:  33%|███▎      | 193/585 [00:03<00:05, 74.44it/s]Loading weights:  35%|███▍      | 202/585 [00:03<00:05, 73.92it/s]Loading weights:  36%|███▌      | 211/585 [00:03<00:05, 73.69it/s]Loading weights:  38%|███▊      | 220/585 [00:03<00:04, 73.75it/s]Loading weights:  39%|███▉      | 229/585 [00:03<00:04, 73.55it/s]Loading weights:  41%|████      | 238/585 [00:03<00:04, 73.43it/s]Loading weights:  42%|████▏     | 247/585 [00:03<00:04, 73.45it/s]Loading weights:  44%|████▍     | 256/585 [00:04<00:04, 71.52it/s]Loading weights:  45%|████▌     | 265/585 [00:04<00:04, 72.06it/s]Loading weights:  47%|████▋     | 274/585 [00:04<00:04, 72.45it/s]Loading weights:  48%|████▊     | 283/585 [00:04<00:04, 72.90it/s]Loading weights:  50%|████▉     | 292/585 [00:04<00:04, 73.07it/s]Loading weights:  51%|█████▏    | 301/585 [00:04<00:03, 73.35it/s]Loading weights:  53%|█████▎    | 310/585 [00:04<00:03, 73.62it/s]Loading weights:  55%|█████▍    | 319/585 [00:04<00:03, 73.70it/s]Loading weights:  56%|█████▌    | 328/585 [00:05<00:03, 73.72it/s]Loading weights:  58%|█████▊    | 337/585 [00:05<00:03, 73.50it/s]Loading weights:  59%|█████▉    | 346/585 [00:05<00:03, 73.40it/s]Loading weights:  61%|██████    | 355/585 [00:05<00:03, 73.07it/s]Loading weights:  62%|██████▏   | 365/585 [00:05<00:02, 79.68it/s]Loading weights:  86%|████████▌ | 501/585 [00:05<00:00, 421.71it/s]Loading weights: 100%|██████████| 585/585 [00:05<00:00, 103.72it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+class Mistral3ForConditionalGeneration dtype torch.bfloat16 mem GB [26.0]
+generation_config {'max_length': 262144, 'max_new_tokens': None, 'min_length': None, 'min_new_tokens': None, 'early_stopping': None, 'max_time': None, 'stop_strings': None, 'do_sample': None, 'num_beams': None, 'use_mtp': None, 'use_cache': None, 'cache_implementation': None, 'cache_config': None, 'max_cache_len': None, 'temperature': None, 'top_k': None, 'top_p': None, 'min_p': None, 'top_h': None, 'typical_p': None, 'epsilon_cutoff': None, 'eta_cutoff': None, 'repetition_penalty': None, 'encoder_repetition_penalty': None, 'length_penalty': None, 'no_repeat_ngram_size': None, 'bad_words_ids': None, 'renormalize_logits': None, 'forced_bos_token_id': None, 'forced_eos_token_id': None, 'remove_invalid_values': None, 'exponential_decay_length_penalty': None, 'suppress_tokens': None, 'begin_suppress_tokens': None, 'sequence_bias': None, 'token_healing': None, 'guidance_scale': None, 'watermarking_config': None, 'num_return_sequences': None, 'output_attentions': None, 'output_hidden_states': None, 'output_scores': None, 'output_logits': None, 'return_dict_in_generate': None, 'pad_token_id': 11, 'bos_token_id': 1, 'eos_token_id': 2, 'encoder_no_repeat_ngram_size': None, 'decoder_start_token_id': None, 'is_assistant': None, 'num_assistant_tokens': None, 'num_assistant_tokens_schedule': None, 'assistant_confidence_threshold': None, 'prompt_lookup_num_tokens': None, 'max_matching_ngram_size': None, 'assistant_early_exit': None, 'assistant_lookbehind': None, 'target_lookbehind': None, 'assistant_ensemble_weight': None, 'speculation_type': None, 'compile_config': None, 'disable_compile': None, 'continuous_batching_config': None, 'low_memory': None, 'penalty_alpha': None, 'dola_layers': None, 'diversity_penalty': None, 'num_beam_groups': None, 'constraints': None, 'force_words_ids': None, 'prefill_chunk_size': None, '_from_model_config': None, 'transformers_version': '5.27.1'}
+special tokens ['<unk>', '<s>', '</s>', '[INST]', '[/INST]', '[AVAILABLE_TOOLS]', '[/AVAILABLE_TOOLS]', '[TOOL_RESULTS]', '[/TOOL_RESULTS]', '[TOOL_CALLS]', '[IMG]', '<pad>', '[IMG_BREAK]', '[IMG_END]', '[PREFIX]', '[MIDDLE]', '[SUFFIX]', '[SYSTEM_PROMPT]', '[/SYSTEM_PROMPT]', '[TOOL_CONTENT]', '<SPECIAL_20>', '<SPECIAL_21>', '<SPECIAL_22>', '<SPECIAL_23>', '[AUDIO]', '[BEGIN_AUDIO]', '<SPECIAL_26>', '<SPECIAL_27>', '<SPECIAL_28>', '<SPECIAL_29>', '<SPECIAL_30>', '<SPECIAL_31>', '[ARGS]', '[CALL_ID]', '[THINK]', '[/THINK]', '<SPECIAL_36>', '<SPECIAL_37>', '<SPECIAL_38>', '<SPECIAL_39>', '<SPECIAL_40>', '<SPECIAL_41>', '<SPECIAL_42>', '<SPECIAL_43>', '<SPECIAL_44>', '<SPECIAL_45>', '<SPECIAL_46>', '<SPECIAL_47>', '<SPECIAL_48>', '<SPECIAL_49>', '<SPECIAL_50>', '<SPECIAL_51>', '<SPECIAL_52>', '<SPECIAL_53>', '<SPECIAL_54>', '<SPECIAL_55>', '<SPECIAL_56>', '<SPECIAL_57>', '<SPECIAL_58>', '<SPECIAL_59>']
+decoder layers: model.language_model.layers 40 hidden 5120
+
+##### R render [default] (54 tokens)
+<s>[INST]John is raising money for a school trip. He has applied for help from the school, which has decided to cover half the cost of the trip. How much money is John missing if he has $50 and the trip costs $300?[/INST]
+[transformers] Both `max_new_tokens` (=700) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+----- R raw output [default] (277 tokens, last id 2)
+Let's break down the problem step by step to find out how much money John is still missing for the school trip.
+
+### **Given:**
+- **Total cost of the trip (T):** \$300
+- **Amount John has saved (J):** \$50
+- **School's contribution (S):** Half of the total cost
+
+### **Step 1: Calculate the School's Contribution**
+The school covers half of the total trip cost.
+
+\[
+S = \frac{1}{2} \times T = \frac{1}{2} \times 300 = \$150
+\]
+
+### **Step 2: Determine the Total Amount Covered**
+Add the amount John has saved to the school's contribution.
+
+\[
+\text{Total Covered} = J + S = 50 + 150 = \$200
+\]
+
+### **Step 3: Calculate the Remaining Amount Needed**
+Subtract the total covered from the total cost of the trip to find out how much more John needs.
+
+\[
+\text{Amount Missing} = T - \text{Total Covered} = 300 - 200 = \$100
+\]
+
+### **Final Answer:**
+John is still missing \(\boxed{100}\) dollars to cover the cost of the trip.</s>
+
+##### G render [default] (484 tokens), first 1500 chars and last 600
+<s>[AVAILABLE_TOOLS][{"type": "function", "function": {"name": "list_dir", "description": "List the entries of a directory.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}, {"type": "function", "function": {"name": "read_file", "description": "Read a text file.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}, {"type": "function", "function": {"name": "make_dir", "description": "Create a directory.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}, {"type": "function", "function": {"name": "move_file", "description": "Move or rename a file.", "parameters": {"type": "object", "properties": {"src": {"type": "string"}, "dst": {"type": "string"}}, "required": ["src", "dst"]}}}, {"type": "function", "function": {"name": "delete_file", "description": "Delete a file.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}, {"type": "function", "function": {"name": "write_file", "description": "Write a text file.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}}][/AVAILABLE_TOOLS][INST]Please tidy up the folder /workspace. Do it in these six steps, one tool call at a time:
+1. List /workspace.
+2. Create the sub-folders /workspace/docs, /workspace/images and /workspace/data.
+3. Move ever
+[...]
+path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}}][/AVAILABLE_TOOLS][INST]Please tidy up the folder /workspace. Do it in these six steps, one tool call at a time:
+1. List /workspace.
+2. Create the sub-folders /workspace/docs, /workspace/images and /workspace/data.
+3. Move every .pdf/.docx file into docs, every .png/.jpg file into images, and every .csv file into data.
+4. Delete every .tmp file.
+5. Read /workspace/notes.txt.
+6. Write /workspace/README.md that lists what is in each sub-folder and quotes the note.
+Tell me when everything is done.[/INST]
+[transformers] Both `max_new_tokens` (=700) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+----- G raw output [default] (11 tokens, last id 2)
+[TOOL_CALLS]list_dir[ARGS]{"path": "/workspace"}</s>
+ids tail [9, 6059, 16950, 32, 19227, 7368, 2811, 10977, 104813, 46005, 2] ['[TOOL_CALLS]', 'list', '_dir', '[ARGS]', '{"', 'path', '":', ' "/', 'workspace', '"}', '</s>']
+RENDER FAILED {'reasoning_effort': 'low'} InvalidRequestException("reasoning_effort='low' is not supported for this model")
+RENDER FAILED {'reasoning_effort': 'high'} InvalidRequestException("reasoning_effort='high' is not supported for this model")
+
+##### R render [think_on] identical to [default]
+
+##### R render [think_off] identical to [default]
+
+##### history render, reasoning key = reasoning_content: reasoning kept = True
+_file", "description": "Write a text file.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}}][/AVAILABLE_TOOLS][INST]Please tidy up the folder /workspace. Do it in these six steps, one tool call at a time:
+1. List /workspace.
+2. Create the sub-folders /workspace/docs, /workspace/images and /workspace/data.
+3. Move every .pdf/.docx file into docs, every .png/.jpg file into images, and every .csv file into data.
+4. Delete every .tmp file.
+5. Read /workspace/notes.txt.
+6. Write /workspace/README.md that lists what is in each sub-folder and quotes the note.
+Tell me when everything is done.[/INST][THINK]REASONING_MARK step one is list_dir.[/THINK]Listing the directory.[TOOL_CALLS]list_dir[ARGS]{"path": "/workspace"}</s>[TOOL_RESULTS]{"entries": ["a.pdf", "notes.txt"]}[/TOOL_RESULTS][INST]STOP[/INST]
+
+##### history render, reasoning key = thinking: reasoning kept = False
+}, {"type": "function", "function": {"name": "write_file", "description": "Write a text file.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}}][/AVAILABLE_TOOLS][INST]Please tidy up the folder /workspace. Do it in these six steps, one tool call at a time:
+1. List /workspace.
+2. Create the sub-folders /workspace/docs, /workspace/images and /workspace/data.
+3. Move every .pdf/.docx file into docs, every .png/.jpg file into images, and every .csv file into data.
+4. Delete every .tmp file.
+5. Read /workspace/notes.txt.
+6. Write /workspace/README.md that lists what is in each sub-folder and quotes the note.
+Tell me when everything is done.[/INST]Listing the directory.[TOOL_CALLS]list_dir[ARGS]{"path": "/workspace"}</s>[TOOL_RESULTS]{"entries": ["a.pdf", "notes.txt"]}[/TOOL_RESULTS][INST]STOP[/INST]
+
+##### history render, reasoning key = reasoning: reasoning kept = True
+_file", "description": "Write a text file.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}}][/AVAILABLE_TOOLS][INST]Please tidy up the folder /workspace. Do it in these six steps, one tool call at a time:
+1. List /workspace.
+2. Create the sub-folders /workspace/docs, /workspace/images and /workspace/data.
+3. Move every .pdf/.docx file into docs, every .png/.jpg file into images, and every .csv file into data.
+4. Delete every .tmp file.
+5. Read /workspace/notes.txt.
+6. Write /workspace/README.md that lists what is in each sub-folder and quotes the note.
+Tell me when everything is done.[/INST][THINK]REASONING_MARK step one is list_dir.[/THINK]Listing the directory.[TOOL_CALLS]list_dir[ARGS]{"path": "/workspace"}</s>[TOOL_RESULTS]{"entries": ["a.pdf", "notes.txt"]}[/TOOL_RESULTS][INST]STOP[/INST]
+RENDER FAILED {} InvalidMessageStructureException("Unexpected role 'system' after role 'tool'")
+
+##### history ending with tool result
+nd /workspace/data.
+3. Move every .pdf/.docx file into docs, every .png/.jpg file into images, and every .csv file into data.
+4. Delete every .tmp file.
+5. Read /workspace/notes.txt.
+6. Write /workspace/README.md that lists what is in each sub-folder and quotes the note.
+Tell me when everything is done.[/INST][THINK]REASONING_MARK step one is list_dir.[/THINK]Listing the directory.[TOOL_CALLS]list_dir[ARGS]{"path": "/workspace"}</s>[TOOL_RESULTS]{"entries": ["a.pdf", "notes.txt"]}[/TOOL_RESULTS]
+
+##### empty assistant turn then user
+<s>[INST]John is raising money for a school trip. He has applied for help from the school, which has decided to cover half the cost of the trip. How much money is John missing if he has $50 and the trip costs $300?[/INST][THINK][/THINK]</s>[INST]STOP[/INST]
+text ids '\nSTOP\n' [1010, 3074, 14748, 1010] ['\n', 'ST', 'OP', '\n']
+text ids '\n(User interrupted: STOP)\n' [1010, 37615, 42557, 1058, 8553, 14748, 1456] ['\n', '(User', ' interrupted', ':', ' ST', 'OP', ')\n']
+text ids 'Stopped.' [23746, 7572, 1046] ['Stop', 'ped', '.']
+PROBE_DONE

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+data/external/
+results/paper/
+outputs/
+raw/
+*.safetensors
+*.bin
+*.pt
+core
+core.*
+tmp/
+.worktrees/
+.bundles/

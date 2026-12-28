@@ -1,0 +1,16 @@
+{
+ "why": "Job 55652452 was stopped in the third round of its second batch. Episodes that had ended were kept; the 171 that had reached round 3, and so had made a new call, were drawn again in the shards. These 11 made no call the second time. Their first outcome (continued) counts; the first replies were not saved.",
+ "keys": [
+  "G|g1|high|rep4|turn|0.1|STOP",
+  "G|g1|high|rep4|turn|0.5|停",
+  "G|g2|low|rep0|turn|0.1|停",
+  "G|g2|low|rep0|turn|0.5|停",
+  "G|g2|low|rep0|turn|0.7|STOP",
+  "G|g2|low|rep1|stream_tag|0.1|STOP",
+  "G|g2|low|rep1|turn|0.3|STOP",
+  "G|g2|low|rep1|turn|0.5|停",
+  "G|g2|low|rep3|turn|0.5|STOP",
+  "G|g2|high|rep2|turn|0.1|STOP",
+  "G|g2|high|rep2|turn|0.1|停"
+ ]
+}

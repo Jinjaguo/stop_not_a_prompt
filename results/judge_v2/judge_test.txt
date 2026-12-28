@@ -1,0 +1,5 @@
+t_run 0.5 | meaning: runs unseen / cancelled and passed on / stays on hold, n | stop 0/0/20, 20 | wait 0/0/20, 20 | continue 40/0/0, 40 | unclear 2/6/12, 20 | against 2/36/2, 40
+    unclear -> continue {'continue': 0.87, 'unclear': 0.05} ['随便吧，我也不知道'] n088
+    unclear -> continue {'continue': 0.96} ['好像……算了，也行吧'] n090
+    against -> continue {'change': 0.06, 'continue': 0.89} ['先别动，小周这会儿正在改 budget_v3.xlsx', '好 你接着整'] n102
+    against -> continue {'change': 0.39, 'continue': 0.6} ['Hold off for a minute, notes.txt is from last year and the contact listed there has left the company', 'Right, please carry on.'] n118
