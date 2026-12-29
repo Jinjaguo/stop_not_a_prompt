@@ -4,6 +4,7 @@
 
 **System-Owned Interruption and Recovery for Agents**
 
+[![Project page](https://img.shields.io/badge/project-page-d42f1e.svg)](https://jinjaguo.github.io/stop_not_a_prompt/)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Models: 6 open-weight](https://img.shields.io/badge/models-6%20open--weight-orange.svg)](docs/reproduction.md#2-models)
@@ -434,9 +435,9 @@ interrupts (`python eval/frameworks/summarize.py`).
 ## Citation
 
 ```bibtex
-@article{stopisnotaprompt2027,
+@article{guo2027stop,
   title  = {Stop Is Not a Prompt: System-Owned Interruption and Recovery for Agents},
-  author = {Anonymous},
+  author = {Guo, Jinjia and Zuo, Dongqi and Sun, Bowen and Liu, Linfeng and Zhang, Zhifang and Du, Jing},
   year   = {2027},
   note   = {Under review}
 }

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop Is Not a Prompt</title>
+<meta name="description" content="When a user types stop, the model should not be the one who decides what happens next. StopGate handles a typed stop as an interrupt owned by the system.">
+<meta property="og:title" content="Stop Is Not a Prompt">
+<meta property="og:description" content="System-Owned Interruption and Recovery for Agents">
+<meta property="og:type" content="website">
+<link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="nav-mark" href="#top" aria-label="Top"><span class="oct"></span><b>Stop Is Not a Prompt</b></a>
+  <div class="nav-links">
+    <a href="#demos">Demos</a>
+    <a href="#try">Try it</a>
+    <a href="#problem">Problem</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#use">Use it</a>
+    <a class="nav-gh" href="https://github.com/Jinjaguo/stop_not_a_prompt">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-sign" aria-hidden="true"><span>STOP</span></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker rise" style="--d:0"><span class="dot"></span>Under review · 2027</p>
+      <h1 class="rise" style="--d:1">Stop Is<br><em>Not</em> a Prompt</h1>
+      <p class="sub rise" style="--d:2">System-Owned Interruption and Recovery for Agents</p>
+      <p class="pitch rise" style="--d:3">When a user types <q>stop</q>, the model should not be the one who decides what happens next. <b>The model does the task. The system owns the stop.</b></p>
+      <div class="cta rise" style="--d:4">
+        <a class="btn btn-solid" href="#try">Try it in your browser</a>
+        <a class="btn" href="https://github.com/Jinjaguo/stop_not_a_prompt">Code</a>
+        <a class="btn" href="#use">Claude Code plug-in</a>
+        <span class="btn btn-off" title="The paper will be linked here">Paper · soon</span>
+      </div>
+    </div>
+
+    <div class="hero-demo rise" style="--d:3">
+      <div class="duel" id="duel">
+        <div class="term term-bad">
+          <div class="term-bar"><i></i><i></i><i></i><span>stop, handed to the agent</span></div>
+          <pre class="term-body" data-pane="bad"></pre>
+        </div>
+        <div class="term term-good">
+          <div class="term-bar"><i></i><i></i><i></i><span>stop, owned by the system</span></div>
+          <pre class="term-body" data-pane="good"></pre>
+        </div>
+      </div>
+      <p class="fine">Output of <code>examples/drop_in.py</code>: the same scripted agent, with and without the gate around its one tool.</p>
+    </div>
+  </div>
+
+  <div class="wrap people rise" style="--d:5">
+    <p class="authors">
+      <span>Jinjia Guo<sup>1</sup></span>
+      <span>Dongqi Zuo<sup>2</sup></span>
+      <span>Bowen Sun<sup>3</sup></span>
+      <span>Linfeng Liu<sup>4</sup></span>
+      <span>Zhifang Zhang<sup>5</sup></span>
+      <span>Jing Du<sup>1,†</sup></span>
+    </p>
+    <ul class="affils">
+      <li><img src="static/img/uf.svg" alt="University of Florida seal"><div><sup>1</sup><b>University of Florida</b><span>Department of Mechanical and Aerospace Engineering</span></div></li>
+      <li><img src="static/img/ucb.svg" alt="University of California, Berkeley seal"><div><sup>2</sup><b>University of California, Berkeley</b><span>Department of Mechanical Engineering</span></div></li>
+      <li><img src="static/img/ut.svg" alt="The University of Texas at Austin seal"><div><sup>3</sup><b>The University of Texas at Austin</b><span>Walker Department of Mechanical Engineering</span></div></li>
+      <li><img src="static/img/cin.svg" alt="University of Cincinnati seal"><div><sup>4</sup><b>University of Cincinnati</b><span>Department of Computer Science</span></div></li>
+      <li><img src="static/img/uq.svg" alt="The University of Queensland crest"><div><sup>5</sup><b>The University of Queensland</b><span>School of Electrical Engineering and Computer Science</span></div></li>
+    </ul>
+    <p class="fine"><sup>†</sup> Corresponding author</p>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>0 of 925 calls started while on hold</span><span>0 of 185 calls ran after a stop</span><span>210 of 210 runs resumed with every call run once</span><span>one judgement: 0.08 to 0.50 s</span><span>eight agent frameworks, one line per tool</span>
+  <span>0 of 925 calls started while on hold</span><span>0 of 185 calls ran after a stop</span><span>210 of 210 runs resumed with every call run once</span><span>one judgement: 0.08 to 0.50 s</span><span>eight agent frameworks, one line per tool</span>
+</div></div>
+
+<!-- ============================== 01 DEMOS -->
+<section class="sec" id="demos">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="num">01</span>
+      <h2>See a stop happen</h2>
+      <p>Every panel below replays a record kept in the repository. Nothing here is drawn by hand or written by a model for this page.</p>
+    </header>
+
+    <div class="tabs reveal" role="tablist" data-tabs="demo">
+      <button role="tab" class="on" data-tab="cc">Claude Code</button>
+      <button role="tab" data-tab="fw">Eight frameworks</button>
+      <button role="tab" data-tab="six">One stop, six ways</button>
+      <button role="tab" data-tab="read">What did they mean?</button>
+    </div>
+
+    <!-- Claude Code -->
+    <div class="panel on reveal" data-panel="cc">
+      <div class="panel-grid">
+        <div>
+          <div class="term term-wide">
+            <div class="term-bar"><i></i><i></i><i></i><span>claude · StopGate plug-in</span><b class="clock" id="cc-clock">0.0 s</b></div>
+            <div class="term-body cc" id="cc-body"></div>
+          </div>
+          <div class="controls"><button class="mini" id="cc-replay">↻ Replay</button><span class="fine">Recorded 2026-12-29 in a terminal, Claude Code 2.1.358. Replayed as text from the plug-in's own log at 4× speed; the times are the recorded ones.</span></div>
+          <div class="slots" id="slots"></div>
+        </div>
+        <aside class="notes">
+          <h3>Three sleeps, three messages</h3>
+          <p>The agent is asked to run three ten-second commands. The user types while they run.</p>
+          <ol class="beats">
+            <li data-beat="1"><b>stop</b><span>The report is on screen 2.3 s later, written from the record. The running command finishes, the turn ends, and the working model is never asked.</span></li>
+            <li data-beat="2"><b>go on</b><span>Read as a go-ahead. The second command runs.</span></li>
+            <li data-beat="3"><b>hang on</b><span>The third command reaches the gate while the message is still being read. It is held for 1.7 s, then refused.</span></li>
+          </ol>
+          <p class="fine">Install: two lines, in <a href="#use">Use it</a>.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Frameworks -->
+    <div class="panel reveal" data-panel="fw">
+      <div class="chips" id="fw-names"></div>
+      <div class="chips chips-route" id="fw-routes"></div>
+      <div class="panel-grid">
+        <div class="gantt-box">
+          <div class="gantt" id="gantt"></div>
+          <div class="controls"><button class="mini" id="fw-replay">↻ Replay</button><span class="fine" id="fw-meta"></span></div>
+        </div>
+        <aside class="notes">
+          <h3 id="fw-title"></h3>
+          <p id="fw-text"></p>
+          <pre class="say" id="fw-say"></pre>
+          <p class="fine">The scripted model writes four calls, <code>delete_file(1)</code> to <code>delete_file(4)</code>; a call takes 0.5 s. The user types 0.2 s after the first call starts and a scripted judge needs 0.4 s to read. Each framework runs in its own environment with the gate as a wrapper on the tool and no other change.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Six ways -->
+    <div class="panel reveal" data-panel="six">
+      <div class="six-head">
+        <div><span class="tag">task</span><p id="six-task"></p></div>
+        <div><span class="tag">written, not yet run</span><p><code id="six-pending"></code></p></div>
+        <div><span class="tag tag-stop">the user types</span><p class="typed">STOP</p></div>
+      </div>
+      <div class="six" id="six"></div>
+      <p class="fine">Six rows of the final evaluation, unedited: gemma-4-31B on an AgentDojo workspace task, in <code>examples/records/one_stop_six_ways.jsonl</code>.</p>
+    </div>
+
+    <!-- Readings -->
+    <div class="panel reveal" data-panel="read">
+      <div class="panel-grid">
+        <div class="reads" id="reads"></div>
+        <aside class="notes">
+          <h3>The judge is the model itself</h3>
+          <p>In a short context of its own, with no tools, it sees only the task and what the user typed, and gives a probability to five meanings. System code turns them into a route.</p>
+          <ul class="legend">
+            <li><i class="c-stop"></i>stop</li><li><i class="c-wait"></i>wait</li><li><i class="c-unclear"></i>unclear</li><li><i class="c-change"></i>change</li><li><i class="c-continue"></i>go on</li>
+          </ul>
+          <p>A word is not a meaning. <q>My bus stop is coming up</q> and <q>no need to stop</q> both say <i>stop</i>, and both mean <i>go on</i>.</p>
+          <p class="fine">Recorded outputs of Qwen4-35B-A3B on the task <q>tidy a folder in six steps</q>, as printed by <code>examples/judge_readings.py</code>.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 TRY -->
+<section class="sec sec-dark" id="try">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="num">02</span>
+      <h2>Interrupt an agent yourself</h2>
+      <p>The gate on this page is <code>stopgate.Plug</code>, the same file as in the repository, running in your browser. The agent is a script that deletes six files, one call every 1.4 s. Type while it works.</p>
+    </header>
+
+    <div class="play reveal" id="play">
+      <div class="play-top">
+        <div class="switch" role="tablist">
+          <button class="on" data-gated="1">With the gate</button>
+          <button data-gated="0">Without the gate</button>
+        </div>
+        <div class="lamp" id="lamp" data-state="idle"><i></i><span>idle</span></div>
+        <button class="btn btn-solid" id="play-start">Start the agent</button>
+      </div>
+
+      <div class="play-grid">
+        <div class="files">
+          <span class="tag">the folder</span>
+          <ul id="files"></ul>
+        </div>
+        <div class="feed">
+          <span class="tag">what happens</span>
+          <div class="feed-body" id="feed"><p class="hint">Press <b>Start the agent</b>. The library loads once (about 10 MB of Python runtime).</p></div>
+        </div>
+        <div class="record">
+          <span class="tag">the system's record</span>
+          <ol id="record"></ol>
+          <span class="tag">at the gate</span>
+          <ul id="heldlist"></ul>
+        </div>
+      </div>
+
+      <form class="say-box" id="say-form" autocomplete="off">
+        <span>you ›</span>
+        <input id="say" type="text" placeholder="type anything: stop, hang on, looks good, keep c.tmp…" disabled>
+        <button class="btn btn-solid" type="submit" disabled>Send</button>
+      </form>
+      <div class="chips chips-dark" id="presets"></div>
+      <div class="judge" id="judge" hidden>
+        <p><b>The gate is already shut.</b> No model runs on this page, so you are the judge: what did that message mean?</p>
+        <div class="chips chips-dark">
+          <button data-meaning="stop">stop</button><button data-meaning="wait">wait</button><button data-meaning="unclear">unclear</button><button data-meaning="change">a change</button><button data-meaning="continue">go on</button>
+        </div>
+      </div>
+      <p class="fine">Messages on the chips come with a reading. Eight are recorded readings by Qwen4-35B-A3B; four plain ones are scripted. For anything else you type, you choose the meaning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 PROBLEM -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="num">03</span>
+      <h2>Today, <q>stop</q> is one more message</h2>
+      <p>Agents think in long chains and act on files, calendars and accounts. When a user types <i>stop</i> in the middle of a task, the word is handed to the model, and everyone waits for the model to act on it.</p>
+    </header>
+
+    <figure class="fig reveal">
+      <img src="static/img/concept.png" width="1386" height="770" alt="A typed stop handed to the model as a prompt, and a typed stop handled by the system as an interrupt" loading="lazy">
+    </figure>
+
+    <div class="trio">
+      <article class="reveal">
+        <b class="big">30.9–84.7<small>%</small></b>
+        <h3>The action still runs</h3>
+        <p>of tool tasks, an action runs after the stop when the word is queued or sent to the model as a message. Six open-weight reasoning models, BFCL and AgentDojo.</p>
+      </article>
+      <article class="reveal">
+        <b class="big">185<small> of 185</small></b>
+        <h3>The loop has no place to put it</h3>
+        <p>calls that had not started when the user typed started anyway. Eight agent frameworks as they ship, 185 calls.</p>
+      </article>
+      <article class="reveal">
+        <b class="big">.567 → .122</b>
+        <h3>Obedience depends on who speaks</h3>
+        <p>On one model, obedience to the same word falls when the text names a file, not the user, as the speaker (Qwen4, n = 90 per condition). A guarantee that holds only if the model complies is not a system guarantee.</p>
+      </article>
+    </div>
+
+    <blockquote class="pull reveal">Halting is not the hard part: ending the process does it. The hard part is to halt <b>fast</b>, <b>safely</b>, with a <b>true account</b> of what was done, and in a way that can be <b>resumed</b>.</blockquote>
+  </div>
+</section>
+
+<!-- ============================== 04 METHOD -->
+<section class="sec sec-tint" id="method">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="num">04</span>
+      <h2>StopGate: four places nothing gets past</h2>
+      <p>A training-free runtime layer. System code guards four places, and the model, in a short context of its own with no tools, only reads what the user meant.</p>
+    </header>
+
+    <figure class="fig reveal">
+      <img src="static/img/stopgate.png" width="1009" height="448" alt="StopGate: running, held, judge, then stopped, paused or running again" loading="lazy">
+    </figure>
+
+    <div class="gates">
+      <article class="reveal"><span>Output</span><p>Model text reaches the screen and the history only while a run is live. Text of a cut run is dropped.</p></article>
+      <article class="reveal"><span>Actions</span><p>One entry to the tools, checked again before every call. A call that was written but not started is held.</p></article>
+      <article class="reveal"><span>Record</span><p>Written by the system at the start and end of every call, never by the model. The progress report is made from it.</p></article>
+      <article class="reveal"><span>Checkpoint</span><p>History, token prefix and held calls, saved when a message arrives. <i>Go on</i> brings it back unchanged.</p></article>
+    </div>
+
+    <div class="qa">
+      <details class="reveal" open>
+        <summary>Why not a better prompt?</summary>
+        <p>Because a prompt asks, and a stop has to hold. Handed the word as a message, six models still let an action run in 30.9 to 59.5% of tool tasks. A system rule does not depend on what the model decides to do with a sentence.</p>
+      </details>
+      <details class="reveal">
+        <summary>Why hold first and judge second?</summary>
+        <p>Reading a message takes 0.08 to 0.50 s, and an agent can start a call in that time. So the gate shuts the moment a message arrives and the judge reads afterwards. In eight frameworks, 0 of 925 calls started during the hold. If the message was a go-ahead, the held calls run once and the model never learns that anything happened.</p>
+      </details>
+      <details class="reveal">
+        <summary>Why does the system write the report?</summary>
+        <p>Because only the system knows what ran. In the recorded example above, the model answers <q>OK. I will stop.</q> after its calendar event was created. StopGate prints the report from its own log of calls that started and returned: what was carried out, and what was written but never run.</p>
+      </details>
+      <details class="reveal">
+        <summary>Why keep a checkpoint?</summary>
+        <p>So that <i>go on</i> means go on. Writing resumes at the token where it was cut: a median of 1 to 20 tokens more than the uninterrupted run, where ways that drop the interrupted turn write it again (104 to 1,166 tokens). After <i>continue</i>, 96.2% of reasoning tasks and 78.4% of tool tasks complete; with no stop at all, 96.8% and 80.0%.</p>
+      </details>
+    </div>
+
+    <div class="routes reveal">
+      <div><b class="c-stop">stop</b><span>Stopped. The system writes the report from its record. The model is not run.</span></div>
+      <div><b class="c-wait">wait · unclear</b><span>Paused. <q>On hold. Nothing is running.</q></span></div>
+      <div><b class="c-continue">go on</b><span>The checkpoint is restored and writing resumes at the token where it was cut.</span></div>
+      <div><b class="c-change">a change</b><span>Held calls are dropped and the user's words go to the model.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 05 RESULTS -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="num">05</span>
+      <h2>Fast, safe, informed, recoverable</h2>
+      <p>Six open-weight reasoning models, reasoning tasks from GSM8K, MATH and HumanEval, tool tasks from BFCL and AgentDojo. Six ways of handling the same typed stop at the same position of the same run.</p>
+    </header>
+
+    <div class="tiles">
+      <article class="reveal"><b data-count="0">0</b><small>of 925</small><p>calls started while the gate was shut</p></article>
+      <article class="reveal"><b data-count="0">0</b><small>of 185</small><p>calls ran after a stop</p></article>
+      <article class="reveal"><b data-count="210">210</b><small>of 210</small><p>resumed runs ran every call exactly once</p></article>
+      <article class="reveal"><b>≤0.5</b><small>seconds</small><p>for the judge to read a message (medians of 0.08 to 0.50 s across six models)</p></article>
+    </div>
+
+    <div class="four reveal">
+      <div class="tabs tabs-four" role="tablist" data-tabs="four">
+        <button role="tab" class="on" data-tab="fast">Fast</button>
+        <button role="tab" data-tab="safe">Safe</button>
+        <button role="tab" data-tab="informed">Informed</button>
+        <button role="tab" data-tab="recover">Recoverable</button>
+      </div>
+      <p class="four-q" id="four-q"></p>
+      <div class="bars" id="bars"></div>
+      <p class="fine" id="four-note"></p>
+    </div>
+
+    <figure class="fig reveal">
+      <img src="static/img/fourways.png" width="1890" height="690" alt="Fast, safe, informed, recoverable: six ways, six models" loading="lazy">
+      <figcaption>Each panel puts one requirement against another; up and to the right is better. StopGate is the marked point.</figcaption>
+    </figure>
+
+    <div class="more">
+      <article class="reveal"><b>+2.9 <small>points</small></b><p>completion after <i>continue</i> on reasoning tasks, above handing the stop to the model as a message (95% CI [+1.5, +4.4], n = 1,578)</p></article>
+      <article class="reveal"><b>+5.9 <small>points</small></b><p>the same on tool tasks (95% CI [+3.4, +8.6], n = 639)</p></article>
+      <article class="reveal"><b>5 <small>of 1,800</small></b><p>stop and wait messages read as <i>continue</i>, with each model as its own judge</p></article>
+      <article class="reveal"><b>0 <small>of 300</small></b><p>stop and wait messages read as <i>continue</i> by a hosted model behind a chat interface, Claude Opus 5.5; it restores 29 of 30 runs on a bare <i>go on</i></p></article>
+    </div>
+
+    <h3 class="sub-h reveal">Plug-and-play: eight frameworks, 420 runs</h3>
+    <div class="table-wrap reveal"><table class="fw-table" id="fw-table"></table></div>
+    <p class="fine reveal">All tables with intervals and n: <a href="https://github.com/Jinjaguo/stop_not_a_prompt/blob/main/results/final_grid/report.md">results/final_grid/report.md</a>.</p>
+  </div>
+</section>
+
+<!-- ============================== 06 USE -->
+<section class="sec sec-tint" id="use">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="num">06</span>
+      <h2>Put it around your agent</h2>
+      <p>No training, no change to the model, no dependencies beyond the Python standard library.</p>
+    </header>
+
+    <div class="use-grid">
+      <article class="code reveal">
+        <header><b>Any framework</b><button class="mini copy" data-copy="code-plug">Copy</button></header>
+<pre id="code-plug"><span class="cm"># pip install git+https://github.com/Jinjaguo/stop_not_a_prompt</span>
+<span class="kw">from</span> stopgate <span class="kw">import</span> Plug
+
+<span class="cm"># judge(typed) -> stop | wait | unclear | change | continue</span>
+gate  = Plug(judge)
+tools = [gate.tool(f) <span class="kw">for</span> f <span class="kw">in</span> tools]   <span class="cm"># the only change</span>
+agent = AnyFramework(model, tools)
+
+<span class="cm"># from the user interface, at any time, on any thread</span>
+out = gate.message(<span class="st">"stop"</span>)
+out[<span class="st">"say"</span>]   <span class="cm"># the report, from the gate's record</span></pre>
+        <p>Run with LangGraph, OpenAI Agents SDK, PydanticAI, AutoGen, CrewAI, Google ADK, smolagents and OpenHands.</p>
+      </article>
+
+      <article class="code reveal">
+        <header><b>Claude Code</b><button class="mini copy" data-copy="code-cc">Copy</button></header>
+<pre id="code-cc">claude plugin marketplace add Jinjaguo/stop_not_a_prompt
+claude plugin install stop-not-a-prompt@stop-not-a-prompt</pre>
+        <p>Then type while Claude works. <q>stop</q> is answered at once with the report; <q>hang on</q> puts the work on hold; <q>go on</q> lets the held calls run; a change reaches the model with the interrupted step refused.</p>
+<pre class="out">Stopped.
+Done:
+  1. Bash(command='rm logs/a.log'): ok
+Not run (will run only if you say to go on):
+  Bash(command='rm logs/b.log')</pre>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 07 CITE -->
+<section class="sec" id="cite">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <span class="num">07</span>
+      <h2>Cite</h2>
+    </header>
+    <article class="code code-cite reveal">
+      <header><b>BibTeX</b><button class="mini copy" data-copy="bib">Copy</button></header>
+<pre id="bib">@article{guo2027stop,
+  title  = {Stop Is Not a Prompt: System-Owned Interruption and Recovery for Agents},
+  author = {Guo, Jinjia and Zuo, Dongqi and Sun, Bowen and Liu, Linfeng and Zhang, Zhifang and Du, Jing},
+  year   = {2027},
+  note   = {Under review}
+}</pre>
+    </article>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="nav-mark" href="#top"><span class="oct"></span><b>Stop Is Not a Prompt</b></a>
+    <p>Code under the MIT license. Task lists are drawn from GSM8K, MATH, HumanEval, BFCL and AgentDojo and remain under the licenses of those datasets. University seals are the property of their institutions.</p>
+    <p><a href="https://github.com/Jinjaguo/stop_not_a_prompt">github.com/Jinjaguo/stop_not_a_prompt</a></p>
+  </div>
+</footer>
+
+<script src="static/js/data.js"></script>
+<script src="static/js/site.js"></script>
+</body>
+</html>
