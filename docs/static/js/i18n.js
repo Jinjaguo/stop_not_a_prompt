@@ -167,7 +167,7 @@
     "Hold on arrival. Judge in 0.08–0.50 s. Resume at the exact token.":
       "消息一到就按住。0.08–0.50 秒完成判断。从断点 token 原样恢复。",
     "StopGate is a training-free runtime layer. System code guards four places, and the model, in a short context of its own with no tools, only reads what the user meant.":
-      "StopGate 是一个无需训练的运行时层。系统代码守住四个卡点；模型只在一段不带工具的独立短上下文里，读一读用户是什么意思。",
+      "StopGate 是一个无需训练的运行时中间层。系统代码守住四个卡点；模型只在一段不带工具的独立短上下文里，读一读用户是什么意思。",
     "Output":
       "Output 输出",
     "Model text reaches the screen and the history only while a run is live. Text of a cut run is dropped.":
