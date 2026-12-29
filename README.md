@@ -5,6 +5,7 @@
 **System-Owned Interruption and Recovery for Agents**
 
 [![Project page](https://img.shields.io/badge/project-page-d42f1e.svg)](https://jinjaguo.github.io/stop_not_a_prompt/)
+[![Paper](https://img.shields.io/badge/paper-PDF-b31b1b.svg)](https://jinjaguo.github.io/stop_not_a_prompt/stop_is_not_a_prompt.pdf)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Models: 6 open-weight](https://img.shields.io/badge/models-6%20open--weight-orange.svg)](docs/reproduction.md#2-models)
@@ -78,7 +79,7 @@ same typed stop at the same position of the same run. Ranges are over the six mo
   messages as *continue* and restores 29 of 30 runs when the user says only *go on* after a stop.
 
 <div align="center">
-<img src="docs/assets/fourways.png" width="900" alt="Fast, safe, informed, recoverable: six ways, six models">
+<img src="docs/assets/fourways.png" width="900" alt="Six radars, one per way of handling a stop: only StopGate keeps every corner">
 </div>
 
 All tables: [`results/final_grid/report.md`](results/final_grid/report.md); every number with its interval and n: [`summary.txt`](results/final_grid/summary.txt).

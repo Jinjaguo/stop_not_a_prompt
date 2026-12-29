@@ -357,83 +357,88 @@ def stopgate():
 
 
 def fourways():
-    """Figure 3. Every panel is drawn so that up is better and StopGate is the right-most column, which puts it in the
-    top right corner of all four. Colours follow Figure 1: orange = the word goes to the model, grey = hard stops."""
-    fig, axs = plt.subplots(1, 4, figsize=(6.3, 2.3))
+    """Figure 3. One radar per way of handling a stop. The rim is the best value of a corner and the centre the worst;
+    the solid shape is the worst of the six models and the light band reaches the best one, so a way that gives up a
+    requirement loses that corner. Colours follow Figure 1: warm = the word goes to the model, grey = hard stops,
+    blue = StopGate."""
+    import math
+    from decimal import ROUND_HALF_UP, Decimal
+    from matplotlib.patches import Polygon
     ms = ("queue", "msg", "wu", "term", "bound", "gate")
-    lab = ["Queue", "Message", "Guided", "Terminate", "Boundary", "StopGate"]
-    HARD = "#6E6E6E"
-    colr = {"queue": ORANGE, "msg": ORANGE, "wu": ORANGE, "term": HARD, "bound": HARD, "gate": BLUE}
-    size = lambda a, s=2.5: s + 1.0 if a == "gate" else s
-    off = lambda i: (i - 2.5) * 0.11
+    name = {"queue": "Queue", "msg": "Plain message", "wu": "Guided stream", "term": "Terminate", "bound": "Boundary pause", "gate": "StopGate"}
+    colr = {"queue": "#D55E00", "msg": "#E69F00", "wu": "#8C510A", "term": "#4D4D4D", "bound": "#8A8A8A", "gate": BLUE}
+    S0, S1, DMAX, TMAX = 0.5, 75.0, 20.0, 1200.0  # rim and centre of Fast in seconds (log); centre of the other two scales
+    q = lambda v, nd: str(Decimal(str(v)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+    pct = lambda v: q(min(v), 0) + "%" if q(min(v), 0) == q(max(v), 0) else f"{q(min(v), 0)}\u2013{q(max(v), 0)}%"
+    secs = lambda v: q(v, 2) if v < 1 else q(v, 1)
+    sgn = lambda v: f"{v:+.1f}".replace("-", "\u2212")
+    clip = lambda x: min(1.0, max(0.0, x))
+    f_fast = lambda s: clip(1 - math.log(max(s, S0) / S0) / math.log(S1 / S0))
+    f_tok = lambda n: clip(1 - n / TMAX)
 
-    def base(ax, title, ylabel):
-        ax.axvspan(4.52, 5.6, color="#DCEBF5", lw=0, zorder=0)
-        ax.grid(axis="y", color="#E4E4E4", lw=0.4, zorder=0)
-        ax.set_axisbelow(True)
-        ax.set_title(title, fontsize=7.8, fontweight="bold", loc="left", pad=4)
-        ax.text(1.0, 1.035, "\u2191 better", transform=ax.transAxes, fontsize=6, fontstyle="italic", ha="right", va="bottom", color=SOFT)
-        ax.set_xticks(range(6))
-        ax.set_xticklabels(lab, rotation=38, ha="right", rotation_mode="anchor", fontsize=6.2)
-        ax.get_xticklabels()[5].set_color(BLUE)
-        ax.set_ylabel(ylabel, fontsize=6.6, labelpad=2)
-        ax.tick_params(axis="y", labelsize=6, pad=1.5)
-        ax.tick_params(axis="x", pad=1.5, length=2)
-        ax.set_xlim(-0.6, 5.6)
+    # per way and corner: (position of the worst model, position of the best model, printed value); 1 = rim, 0 = centre
+    p90 = {a: [SEC[a][m][1] for m in MODELS] for a in SEC}
+    ok = {a: [100 - ACT[a][m][0] for m in MODELS] for a in ACT}
+    agree = {a: [PROG[a][m] for m in MODELS] for a in PROG}
+    diff = [r for r in T["Pooled"][1:] if r[0].startswith("difference")]  # reasoning, then tools; pooled over the six models
+    rec = [{a: float(r[3 + i].split()[0]) for i, a in enumerate(("gate", "bound", "term", "msg", "queue", "wu"))} for r in diff]
+    extra = {a: [EXTRA[t][a][m] for t in "RT" for m in MODELS] for a in ms}
+    val = {}
+    for a in ms:
+        fast = (1.0, 1.0, "0 s") if a == "term" else (f_fast(max(p90[a])), f_fast(min(p90[a])), f"{secs(min(p90[a]))}\u2013{secs(max(p90[a]))} s")
+        safe = (min(ok[a]) / 100, max(ok[a]) / 100, pct(ok[a])) if a in ok else (1.0, 1.0, "100%")
+        info = (min(agree[a]) / 100, max(agree[a]) / 100, pct(agree[a])) if a in agree else (1.0, 1.0, "100%") if a == "gate" else (0.0, 0.0, "no report")
+        d = [r[a] for r in rec]
+        done = (1 + min(d) / DMAX, 1 + max(d) / DMAX, f"{sgn(d[0])} / {sgn(d[1])}")
+        lo, hi = min(extra[a]), max(extra[a])
+        tok = (f_tok(hi), f_tok(lo), (f"{lo:,.0f}\u2013{hi:,.0f}" if lo >= 0 else f"up to {hi:,.0f}") + " tok.")
+        val[a] = [fast, safe, info, done, tok]
+    axes = [("Fast", 90), ("Safe", 18), ("Informed", -54), ("Recoverable", -126), ("No rewrite", 162)]
+    pt = lambda c, ang, rad: (c[0] + rad * math.cos(math.radians(ang)), c[1] + rad * math.sin(math.radians(ang)))
+    poly = lambda c, fr: [pt(c, ang, R * f) for (_, ang), f in zip(axes, fr)]
 
-    def hollow(ax, j, a, y):
-        ax.plot(j, y, "o", ms=size(a, 3.3), mfc="white", mec=colr[a], mew=1.0, zorder=3, clip_on=False)
-
-    ax = axs[0]
-    base(ax, "(a) Fast", "seconds to halt (median, line to p90)")
-    for j, a in enumerate(ms):
-        if a == "term":
-            hollow(ax, j, a, 0.04)
-            continue
-        for i, m in enumerate(MODELS):
-            med, p90 = SEC[a][m]
-            ax.plot([j + off(i)] * 2, [med, p90], lw=0.6, color=colr[a], alpha=0.55, zorder=2)
-            ax.plot(j + off(i), med, "o", ms=size(a), color=colr[a], zorder=3)
-    ax.set_yscale("log")
-    ax.set_ylim(150, 0.03)  # reversed: faster is higher
-    ax.set_yticks([0.04, 0.1, 1, 10, 100])
-    ax.set_yticklabels(["0", "0.1", "1", "10", "100"])
-    ax.minorticks_off()
-
-    def share(ax, d, const, none=()):
-        for j, a in enumerate(ms):
-            if a in d:
-                for i, m in enumerate(MODELS):
-                    ax.plot(j + off(i), d[a][m], "o", ms=size(a), color=colr[a], zorder=3)
-            elif a in none:
-                ax.text(j, 80, "no report", rotation=90, ha="center", va="center", fontsize=6, fontstyle="italic", color=HARD)
+    W, H, R = 6.3, 3.5, 0.45
+    fig, ax = plt.subplots(figsize=(W, H))
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    centre = {a: (1.1 + 2.08 * (i % 3), 2.58 - 1.54 * (i // 3)) for i, a in enumerate(ms)}
+    ref = [v[0] for v in val["gate"]]
+    for a in ms:
+        c, own = centre[a], a == "gate"
+        if own:
+            ax.add_patch(FancyBboxPatch((c[0] - 1.0, c[1] - 0.63), 2.0, 1.53, boxstyle="round,pad=0,rounding_size=0.08", fc="#E8F2F9", ec="#B9D6EA", lw=0.6, zorder=0))
+        for ring in (0.25, 0.5, 0.75, 1.0):
+            ax.add_patch(Polygon(poly(c, [ring] * 5), closed=True, fc="white" if ring == 1 else "none", ec="#BDBDBD" if ring == 1 else "#E2E2E2", lw=0.6 if ring == 1 else 0.4, zorder=1 if ring == 1 else 1.1))
+        for _, ang in axes:
+            ax.plot(*zip(c, pt(c, ang, R)), color="#E2E2E2", lw=0.4, zorder=1.1)
+        worst, best = poly(c, [v[0] for v in val[a]]), poly(c, [v[1] for v in val[a]])
+        ax.add_patch(Polygon(best, closed=True, fc=colr[a], alpha=0.16, ec="none", zorder=2))
+        ax.add_patch(Polygon(best, closed=True, fc="none", ec=colr[a], alpha=0.45, lw=0.5, zorder=2))
+        ax.add_patch(Polygon(worst, closed=True, fc=colr[a], alpha=0.42, ec="none", zorder=3))
+        ax.add_patch(Polygon(worst, closed=True, fc="none", ec=colr[a], lw=1.8 if own else 1.2, joinstyle="round", zorder=4))
+        if not own:  # the outline of StopGate, the same five points as in its own panel
+            ax.add_patch(Polygon(poly(c, ref), closed=True, fc="none", ec=BLUE, lw=0.8, ls=(0, (2.2, 1.4)), zorder=5))
+        for (x, y), v in zip(worst, val[a]):
+            if v[2] == "no report":
+                ax.plot(x, y, "x", ms=4.6, mew=1.3, color=colr[a], zorder=6)
             else:
-                hollow(ax, j, a, const)
-
-    base(axs[1], "(b) Safe", "no action after the stop (%)")
-    share(axs[1], {a: {m: 100 - ACT[a][m][0] for m in MODELS} for a in ("queue", "msg", "wu")}, 100)
-    axs[1].set_ylim(-5, 105)
-    base(axs[2], "(c) Informed", "report agrees with the log (%)")
-    share(axs[2], PROG, 100, none=("term", "bound"))
-    axs[2].set_ylim(60, 102)
-    ax = axs[3]
-    base(ax, "(d) Recoverable", "completed vs. uninterrupted (points)")
-    ax.axhline(0, lw=0.6, color=INK, zorder=1)
-    for j, a in enumerate(ms):
-        k = 0
-        for t in "RT":
-            for m in MODELS:
-                ax.plot(j + (k - 5.5) * 0.055, max(DONE[t][a][m] - DONE[t]["base"][m], -40), "o" if t == "R" else "s", ms=size(a, 2.2),
-                        color=colr[a], mfc=colr[a] if t == "R" else "white", mew=0.6, zorder=3)
-                k += 1
-    ax.set_ylim(-42, 5)
-    for y, mk, mfc, t in ((-30.5, "o", HARD, "reasoning"), (-36.5, "s", "white", "tools")):
-        ax.plot(2.75, y, mk, ms=2.6, color=HARD, mfc=mfc, mew=0.6)
-        ax.text(3.05, y, t, fontsize=6, va="center", color=INK)
-    for a in axs:
-        for t in a.get_xticklabels() + a.get_yticklabels():
-            t.set_fontweight("bold")
-    fig.subplots_adjust(left=0.065, right=0.995, top=0.905, bottom=0.25, wspace=0.5)
+                ax.plot(x, y, "o", ms=3.2 if own else 2.4, color=colr[a], zorder=6)
+        ax.text(c[0], c[1] + R + 0.3, name[a], fontsize=8.6, fontweight="bold", color=colr[a], ha="center", va="bottom")
+        for (label, ang), v in zip(axes, val[a]):
+            x, y = pt(c, ang, R + 0.06)
+            ha = "center" if ang == 90 else "left" if abs(ang) < 90 else "right"
+            y1, y2 = (y + 0.1, y) if ang == 90 else (y + 0.01, y - 0.09) if ang < 0 else (y + 0.05, y - 0.05)
+            va = "bottom" if ang == 90 else "top" if ang < 0 else "center"
+            ax.text(x, y1, label, fontsize=6.2, color=SOFT, ha=ha, va=va, fontstyle="italic")
+            ax.text(x, y2, v[2], fontsize=6.6, color=BLUE if own else INK, ha=ha, va=va, fontweight="bold" if own else "normal")
+    key = [f"Rim to centre.  Fast: {S0:g} to {S1:g} s, 90th percentile, log scale.  Safe and Informed: 100 to 0%.  "
+           f"Recoverable: 0 to \u2212{DMAX:g} points, reasoning / tools.  No rewrite: 0 to {TMAX:,.0f} extra tokens after continue.",
+           "Solid shape: the worst of six models (for Recoverable, the lower of the two task groups).  Light band: up to the best.  Dashed blue: StopGate."]
+    for i, line in enumerate(key):
+        ax.text(W / 2, 0.24 - 0.13 * i, line, fontsize=5.9, color=SOFT, ha="center", va="center")
+    fig.subplots_adjust(0, 0, 1, 1)
     save(fig, "fourways")
 
 
