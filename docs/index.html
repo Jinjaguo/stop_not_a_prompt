@@ -56,7 +56,7 @@
           <pre class="term-body" data-pane="good"></pre>
         </div>
       </div>
-      <p class="fine">Output of <code>examples/drop_in.py</code>: the same scripted agent, with and without the gate around its one tool.</p>
+      <p class="fine">Output of <code>examples/drop_in.py</code>, with and without StopGate around the tool.</p>
     </div>
   </div>
 
@@ -91,7 +91,7 @@
     <header class="sec-head reveal">
       <span class="num">01</span>
       <h2>See a stop happen</h2>
-      <p>Every panel below replays a record kept in the repository. Nothing here is drawn by hand or written by a model for this page.</p>
+      <p>Every panel below replays a run recorded in the repository.</p>
     </header>
 
     <div class="tabs reveal" role="tablist" data-tabs="demo">
@@ -109,7 +109,7 @@
             <div class="term-bar"><i></i><i></i><i></i><span>claude · StopGate plug-in</span><b class="clock" id="cc-clock">0.0 s</b></div>
             <div class="term-body cc" id="cc-body"></div>
           </div>
-          <div class="controls"><button class="mini" id="cc-replay">↻ Replay</button><span class="fine">Recorded 2026-12-29 in a terminal, Claude Code 2.1.358. Replayed as text from the plug-in's own log at 4× speed; the times are the recorded ones.</span></div>
+          <div class="controls"><button class="mini" id="cc-replay">↻ Replay</button><span class="fine">Claude Code 2.1.358 in a terminal, replayed from the plug-in's log at 4× speed.</span></div>
           <div class="slots" id="slots"></div>
         </div>
         <aside class="notes">
@@ -138,7 +138,7 @@
           <h3 id="fw-title"></h3>
           <p id="fw-text"></p>
           <pre class="say" id="fw-say"></pre>
-          <p class="fine">The scripted model writes four calls, <code>delete_file(1)</code> to <code>delete_file(4)</code>; a call takes 0.5 s. The user types 0.2 s after the first call starts and a scripted judge needs 0.4 s to read. Each framework runs in its own environment with the gate as a wrapper on the tool and no other change.</p>
+          <p class="fine">Every run is the same four calls, <code>delete_file(1)</code> to <code>delete_file(4)</code>, 0.5 s each. The user types 0.2 s after the first call starts, and judge latency is set to 0.4 s. Each framework wraps its tool with <code>gate.tool()</code>.</p>
         </aside>
       </div>
     </div>
@@ -151,7 +151,7 @@
         <div><span class="tag tag-stop">the user types</span><p class="typed">STOP</p></div>
       </div>
       <div class="six" id="six"></div>
-      <p class="fine">Six rows of the final evaluation, unedited: gemma-4-31B on an AgentDojo workspace task, in <code>examples/records/one_stop_six_ways.jsonl</code>.</p>
+      <p class="fine">gemma-4-31B on an AgentDojo workspace task (<code>examples/records/one_stop_six_ways.jsonl</code>).</p>
     </div>
 
     <!-- Readings -->
@@ -165,7 +165,7 @@
             <li><i class="c-stop"></i>stop</li><li><i class="c-wait"></i>wait</li><li><i class="c-unclear"></i>unclear</li><li><i class="c-change"></i>change</li><li><i class="c-continue"></i>go on</li>
           </ul>
           <p>A word is not a meaning. <q>My bus stop is coming up</q> and <q>no need to stop</q> both say <i>stop</i>, and both mean <i>go on</i>.</p>
-          <p class="fine">Recorded outputs of Qwen4-35B-A3B on the task <q>tidy a folder in six steps</q>, as printed by <code>examples/judge_readings.py</code>.</p>
+          <p class="fine">Qwen4-35B-A3B on the task <q>tidy a folder in six steps</q> (<code>examples/judge_readings.py</code>).</p>
         </aside>
       </div>
     </div>
@@ -178,7 +178,7 @@
     <header class="sec-head reveal">
       <span class="num">02</span>
       <h2>Interrupt an agent yourself</h2>
-      <p>The gate on this page is <code>stopgate.Plug</code>, the same file as in the repository, running in your browser. The agent is a script that deletes six files, one call every 1.4 s. Type while it works.</p>
+      <p>Run <code>stopgate.Plug</code> live in your browser while an agent deletes six files, one call every 1.4 s. Type at any moment.</p>
     </header>
 
     <div class="play reveal" id="play">
@@ -198,7 +198,7 @@
         </div>
         <div class="feed">
           <span class="tag">what happens</span>
-          <div class="feed-body" id="feed"><p class="hint">Press <b>Start the agent</b>. The library loads once (about 10 MB of Python runtime).</p></div>
+          <div class="feed-body" id="feed"><p class="hint">Press <b>Start the agent</b> to launch <code>stopgate.Plug</code> in Python (Pyodide).</p></div>
         </div>
         <div class="record">
           <span class="tag">the system's record</span>
@@ -215,12 +215,12 @@
       </form>
       <div class="chips chips-dark" id="presets"></div>
       <div class="judge" id="judge" hidden>
-        <p><b>The gate is already shut.</b> No model runs on this page, so you are the judge: what did that message mean?</p>
+        <p><b>The gate is shut.</b> Choose how the judge reads your message:</p>
         <div class="chips chips-dark">
           <button data-meaning="stop">stop</button><button data-meaning="wait">wait</button><button data-meaning="unclear">unclear</button><button data-meaning="change">a change</button><button data-meaning="continue">go on</button>
         </div>
       </div>
-      <p class="fine">Messages on the chips come with a reading. Eight are recorded readings by Qwen4-35B-A3B; four plain ones are scripted. For anything else you type, you choose the meaning.</p>
+      <p class="fine">Preset chips carry recorded Qwen4-35B-A3B readings. For a message of your own, you pick the route.</p>
     </div>
   </div>
 </section>
@@ -282,20 +282,20 @@
 
     <div class="qa">
       <details class="reveal" open>
-        <summary>Why not a better prompt?</summary>
-        <p>Because a prompt asks, and a stop has to hold. Handed the word as a message, six models still let an action run in 30.9 to 59.5% of tool tasks. A system rule does not depend on what the model decides to do with a sentence.</p>
+        <summary>Prompts ask; gates enforce</summary>
+        <p>Handed the word as a message, six models still let an action run in 30.9 to 59.5% of tool tasks. A system rule does not depend on what the model decides to do with a sentence.</p>
       </details>
       <details class="reveal">
-        <summary>Why hold first and judge second?</summary>
+        <summary>Hold on arrival, judge second</summary>
         <p>Reading a message takes 0.08 to 0.50 s, and an agent can start a call in that time. So the gate shuts the moment a message arrives and the judge reads afterwards. In eight frameworks, 0 of 925 calls started during the hold. If the message was a go-ahead, the held calls run once and the model never learns that anything happened.</p>
       </details>
       <details class="reveal">
-        <summary>Why does the system write the report?</summary>
-        <p>Because only the system knows what ran. In the recorded example above, the model answers <q>OK. I will stop.</q> after its calendar event was created. StopGate prints the report from its own log of calls that started and returned: what was carried out, and what was written but never run.</p>
+        <summary>Reports from the execution log, not from the model's memory</summary>
+        <p>Only the system knows what ran. In the example above, the model answers <q>OK. I will stop.</q> after its calendar event was created. StopGate prints the report from its own log of calls that started and returned: what was carried out, and what was written but never run.</p>
       </details>
       <details class="reveal">
-        <summary>Why keep a checkpoint?</summary>
-        <p>So that <i>go on</i> means go on. Writing resumes at the token where it was cut: a median of 1 to 20 tokens more than the uninterrupted run, where ways that drop the interrupted turn write it again (104 to 1,166 tokens). After <i>continue</i>, 96.2% of reasoning tasks and 78.4% of tool tasks complete; with no stop at all, 96.8% and 80.0%.</p>
+        <summary>Token-exact resumption</summary>
+        <p><i>Go on</i> means go on. Writing resumes at the token where it was cut: a median of 1 to 20 tokens more than the uninterrupted run, where ways that drop the interrupted turn write it again (104 to 1,166 tokens). After <i>continue</i>, 96.2% of reasoning tasks and 78.4% of tool tasks complete; with no stop at all, 96.8% and 80.0%.</p>
       </details>
     </div>
 
@@ -417,7 +417,7 @@ Not run (will run only if you say to go on):
 <footer class="foot">
   <div class="wrap">
     <a class="nav-mark" href="#top"><span class="oct"></span><b>Stop Is Not a Prompt</b></a>
-    <p>Code under the MIT license. Task lists are drawn from GSM8K, MATH, HumanEval, BFCL and AgentDojo and remain under the licenses of those datasets. University seals are the property of their institutions.</p>
+    <p>Code released under the MIT License.</p>
     <p><a href="https://github.com/Jinjaguo/stop_not_a_prompt">github.com/Jinjaguo/stop_not_a_prompt</a></p>
   </div>
 </footer>

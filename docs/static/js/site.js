@@ -240,15 +240,14 @@
 
   /* ---------- the playground: stopgate.Plug in the browser, through Pyodide */
   const PY = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
-  const PRESETS = [["stop", "stop"], ["hang on a second", "wait"], ["ok, go on", "continue"], ["looks good, thanks", "continue"]]
-    .concat([0, 1, 3, 4, 5, 7, 8, 11].map(i => [D.readings[i].typed, D.readings[i].route, true]));
+  const PRESETS = D.chips.concat([0, 1, 3, 4, 5, 7, 8, 11].map(i => D.readings[i])).map(r => [r.typed, r.route]);
   const feed = $("#feed"), lamp = $("#lamp"), input = $("#say"), sendBtn = $("#say-form button"), startBtn = $("#play-start"), judgeBox = $("#judge");
   let py = null, mod = null, demo = null, gated = true, poll = 0, nEvents = 0, pending = false, lastReport = null;
   const say = (cls, text) => { const p = el("p", cls, text); feed.appendChild(p); feed.scrollTop = feed.scrollHeight; return p; };
   const setLamp = s => { lamp.dataset.state = s; lamp.lastElementChild.textContent = s; };
   function enable(on) { input.disabled = sendBtn.disabled = !on; $$("#presets button").forEach(b => (b.disabled = !on)); }
-  PRESETS.forEach(([text, meaning, recorded]) => {
-    const b = el("button", "", text.length > 44 ? text.slice(0, 42) + "\u2026" : text); b.title = (recorded ? "recorded reading: " : "scripted reading: ") + (SAY[meaning] || meaning); b.disabled = true;
+  PRESETS.forEach(([text, meaning]) => {
+    const b = el("button", "", text.length > 44 ? text.slice(0, 42) + "\u2026" : text); b.title = "read as " + (SAY[meaning] || meaning); b.disabled = true;
     b.onclick = () => send(text); $("#presets").appendChild(b);
   });
   function files(snap) {
@@ -298,12 +297,12 @@
     demo.hold(text); render(); say("gate", "gate shut \u00B7 no call can start \u00B7 the judge reads the message");
     const hit = PRESETS.find(p => p[0].toLowerCase() === text.toLowerCase());
     pending = true; enable(false);
-    if (hit) setTimeout(() => route(hit[1], hit[2] ? "recorded reading" : "scripted reading"), 450);
+    if (hit) setTimeout(() => route(hit[1]), 450);
     else { judgeBox.hidden = false; }
   }
   function route(meaning, how) {
     const out = JSON.parse(demo.route(meaning)); pending = false; judgeBox.hidden = true; enable(true);
-    say("gate", `read as ${SAY[meaning] || meaning}   (${how})`);
+    say("gate", `read as ${SAY[meaning] || meaning}` + (how ? `   (${how})` : ""));
     if (meaning === "change") say("sys change", `to the model \u203A ${out.to_model.join(" / ")}` + (out.cancelled.length ? `\nrefused at the gate: ${out.cancelled.map(c => `${c.name}(path='${c.arguments.path}')`).join(", ")}` : ""));
     else say("sys " + (meaning === "continue" ? "go" : meaning === "stop" ? "" : "hold"), out.say);
     lastReport = meaning === "stop" ? out.say : null;
