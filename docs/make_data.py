@@ -21,7 +21,7 @@ OUT = f"{ROOT}/docs/static"
 ROUTES = ("no gate", "stop", "stop, then go on", "wait, then go on", "go-ahead", "change")
 GO = ("stop, then go on", "wait, then go on", "go-ahead")
 WAYS = {"queue": "Queue", "msg": "Plain message", "wu": "Guided stream", "term": "Terminate", "bound": "Boundary pause", "gate": "StopGate"}
-CHIPS = ("t008", "t067", "t202", "t191")    # short messages for the first chips of the in-browser demo
+CHIPS = ("t008", "t191")    # two short messages among the first chips of the in-browser demo
 SHOW = ("t002", "t007", "t045", "t052", "t088", "t134", "t162", "t193", "t197", "t210", "t213", "t224")
 
 

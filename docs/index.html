@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){var d=document.documentElement,l=new URLSearchParams(location.search).get("lang");try{l=l||localStorage.getItem("lang")}catch(e){}l=(l||navigator.language||"").toLowerCase().indexOf("zh")===0?"zh-CN":"en";d.lang=l;if(l!=="en"){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},1500)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stop Is Not a Prompt</title>
 <meta name="description" content="When a user types stop, the model should not be the one who decides what happens next. StopGate handles a typed stop as an interrupt owned by the system.">
@@ -26,6 +27,7 @@
     <a href="#results">Benchmarks</a>
     <a href="#use">Install</a>
     <a class="nav-gh" href="https://github.com/Jinjaguo/stop_not_a_prompt">GitHub ↗</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></span>
   </div>
 </nav>
 
@@ -155,7 +157,7 @@
             <li data-beat="2"><b>go on</b><span>Read as a go-ahead. The second command runs.</span></li>
             <li data-beat="3"><b>hang on</b><span>The third command reaches the gate while the message is still being read. It is held for 1.7 s, then refused.</span></li>
           </ol>
-          <p class="fine">Install: two lines, in <a href="#use">Use it</a>.</p>
+          <p class="fine">Two commands to install: see <a href="#use">Install</a>.</p>
         </aside>
       </div>
     </div>
@@ -214,7 +216,7 @@
     <header class="sec-head reveal">
       <span class="num">03</span>
       <h2>Try stopping a live agent in your browser</h2>
-      <p><code>stopgate.Plug</code> runs live in WebAssembly Python below. Start the file-deletion loop and throw anything at it mid-flight: <q>cancel</q>, <q>hang on, phone's ringing</q>, <q>no need to stop, I'm just grabbing a coffee</q>, or words of your own.</p>
+      <p><code>stopgate.Plug</code> runs live in WebAssembly Python below. Start the file-deletion loop and throw anything at it mid-flight: <q>stop</q>, <q>hang on</q>, <q>no need to stop, I'm just grabbing a coffee</q>, or words of your own.</p>
     </header>
 
     <div class="play reveal" id="play">
@@ -256,7 +258,7 @@
           <button data-meaning="stop">stop</button><button data-meaning="wait">wait</button><button data-meaning="unclear">unclear</button><button data-meaning="change">a change</button><button data-meaning="continue">go on</button>
         </div>
       </div>
-      <p class="fine">Preset chips carry recorded Qwen4-35B-A3B readings. For a message of your own, you pick the route.</p>
+      <p class="fine">Preset chips carry recorded readings: the first three from the Claude Code run above, the rest from Qwen4-35B-A3B. For a message of your own, you pick the route.</p>
     </div>
   </div>
 </section>
@@ -423,6 +425,7 @@ Not run (will run only if you say to go on):
   </div>
 </footer>
 
+<script src="static/js/i18n.js"></script>
 <script src="static/js/data.js"></script>
 <script src="static/js/site.js"></script>
 </body>

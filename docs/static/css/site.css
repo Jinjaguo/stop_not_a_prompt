@@ -58,6 +58,20 @@ img { max-width: 100%; display: block; }
 .nav-links a { text-decoration: none; color: var(--ink-2); padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav-links a:hover, .nav-links a.here { color: var(--ink); border-color: var(--stop); }
 .nav-gh { color: var(--ink) !important; }
+.lang { display: inline-flex; align-self: center; border: 1.5px solid var(--ink); border-radius: 2px; overflow: hidden; }
+.lang button { font: 500 12px/1 var(--mono); padding: 5px 8px; border: 0; background: none; color: var(--ink-2); cursor: pointer; }
+.lang button.on { background: var(--ink); color: var(--paper, #f4efe4); cursor: default; }
+.i18n-wait body { visibility: hidden; }
+
+/* ---------- Chinese: system CJK faces behind the Latin ones, upright where Latin is italic */
+html[lang^="zh"] {
+  --display: "Fraunces", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  --body: "Schibsted Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+html[lang^="zh"] body { line-height: 1.75; }
+html[lang^="zh"] .sec-head h2 { letter-spacing: 0; line-height: 1.18; }
+html[lang^="zh"] .kicker { letter-spacing: .08em; }
+html[lang^="zh"] :is(.sub, .pull b, .four-q, .cc .note, .bar.ref label, .bar.ref .val) { font-style: normal; }
 
 /* ---------- hero */
 .hero { position: relative; padding: 118px 0 46px; overflow: hidden; }
@@ -445,3 +459,4 @@ h1 em::after { content: ""; position: absolute; left: -2%; right: 0; bottom: .1e
 }
 
 @media (max-width: 700px) { .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; } .tabs button { white-space: nowrap; flex: none; padding: 12px 14px; } }
+@media (max-width: 640px) { .nav { padding: 0 16px; } .nav-links { gap: 12px; } }
