@@ -1,0 +1,13 @@
+{
+  "name": "stop-not-a-prompt",
+  "owner": {
+    "name": "Jinjaguo"
+  },
+  "plugins": [
+    {
+      "name": "stop-not-a-prompt",
+      "source": "./integrations/claude_code",
+      "description": "StopGate for Claude Code: tool calls pass a gate that shuts when the user types during a run."
+    }
+  ]
+}

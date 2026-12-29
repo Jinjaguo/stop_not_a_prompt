@@ -1,0 +1,8 @@
+{
+  "name": "stop-not-a-prompt",
+  "version": "0.1.0",
+  "description": "StopGate for Claude Code: when you type during a run, no further tool call starts until your message has been read; a stop is answered with a report written from the record of what ran.",
+  "repository": "https://github.com/Jinjaguo/stop_not_a_prompt",
+  "license": "MIT",
+  "keywords": ["stop", "interrupt", "hooks", "safety"]
+}

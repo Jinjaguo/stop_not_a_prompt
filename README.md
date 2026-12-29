@@ -107,6 +107,7 @@ stop_not_a_prompt/
 │   ├── paper_final.py         #   LaTeX tables and Figure 3 from the report
 │   └── frameworks/            #   what nine agent frameworks do with pending calls
 ├── integrations/
+│   ├── claude_code/           #   StopGate as a Claude Code plugin: hooks only, no instruction to the model
 │   ├── frameworks/            #   Plug in eight agent frameworks: one wrapped tool, nothing else changed
 │   └── openhands/             #   StopGate around OpenHands' own terminal tool (57 lines)
 ├── tests/                     # state machine, routes, exact restore
@@ -189,6 +190,27 @@ out = gate.route(route(judge(engine, [{"task": task, "messages": gate.typed}])[0
 # out["context"]   the checkpoint, on "continue" and "change"
 # out["to_model"]  the user's words, on "change" only
 ```
+
+### StopGate in Claude Code
+
+```bash
+claude plugin marketplace add Jinjaguo/stop_not_a_prompt
+claude plugin install stop-not-a-prompt@stop-not-a-prompt
+```
+
+Type while Claude Code is working. No further tool call starts until your message has been read; a stop is answered at
+once with a report written from the record, and the working model is not asked:
+
+```
+Stopped.
+Done:
+  1. Bash(command='rm logs/a.log'): ok
+Not run (will run only if you say to go on):
+  Bash(command='rm logs/b.log')
+```
+
+The plugin is seven hooks served by one Python file, with no packages. The reader of your message is Claude Code itself,
+a model over the Anthropic API, or any model you host. See [integrations/claude_code](integrations/claude_code/README.md).
 
 ## Reproducing the Paper
 
