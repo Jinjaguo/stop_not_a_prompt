@@ -116,7 +116,7 @@
     "wait, then go on": ["\u201Chang on a second\u201D", readAs("wait"), "\u201Cgo on now\u201D"], "go-ahead": ["\u201Clooks good, thanks\u201D", readAs("continue")], "change": ["\u201Ckeep file 3, I still need it\u201D", readAs("change")] };
   const frac = (a) => `${a[0]} ${zh ? "/" : "of"} ${a[1]}`;
   const TEXT = zh ? {
-    "no gate": f => ["这句话没有地方可去", `框架按出厂状态运行。用户打字时还没开始的调用，${frac(f.free)} 照样开始了。`],
+    "no gate": f => ["这句话没有地方可去", `框架原样运行，不做任何改动。用户打字时还没开始的调用，${frac(f.free)} 照样开始了。`],
     "stop": f => ["消息一到，就不再有新调用开始", `正在跑的那次调用跑完；下一次调用停在闸门前，不会被执行。stop 之后执行的调用：${frac(f.stop)}。报告由闸门的记录直接打印。`],
     "stop, then go on": f => ["说继续，就真的继续", `被按住的调用执行一次，只执行一次。${frac(f.once)} 次恢复的运行里，四次调用都恰好各执行一次；模型看到用户原话的有 ${frac(f.saw)}。`],
     "wait, then go on": f => ["先按住，再放行", `用户离开期间什么都不执行。用户放行后，从原处接着跑：${frac(f.once)} 次恢复的运行里，四次调用都恰好各执行一次。`],
@@ -140,7 +140,7 @@
     $$("button", fwRoutes).forEach((b, i) => b.classList.toggle("on", ROUTES[i][0] === rt));
     const f = D.frameworks[fw], run = f.runs[rt], m = run.marks, g = $("#gantt"); g.textContent = "";
     const [title, text] = TEXT[rt](f); $("#fw-title").textContent = title; $("#fw-text").textContent = text;
-    $("#fw-meta").textContent = zh ? `${f.name} ${f.version} \u00B7 工具类型 ${f.tool} \u00B7 ${f.n} 次记录中的第 1 次 \u00B7 0.4\u00D7 速度回放` : `${f.name} ${f.version} \u00B7 ${f.tool} tool \u00B7 first of ${f.n} recorded runs \u00B7 played at 0.4\u00D7`;
+    $("#fw-meta").textContent = zh ? `${f.name} ${f.version} \u00B7 ${f.tool} 工具 \u00B7 ${f.n} 次记录中的第 1 次 \u00B7 0.4\u00D7 速度回放` : `${f.name} ${f.version} \u00B7 ${f.tool} tool \u00B7 first of ${f.n} recorded runs \u00B7 played at 0.4\u00D7`;
     const say = $("#fw-say"); say.textContent = "";
     const T = Math.max(2.3, ...run.lands.map(x => x[1]), ...Object.values(m).filter(v => v < 5)) + 0.25, pct = t => (t / T * 100) + "%";
     const plot = el("div", "g-plot"), started = Object.fromEntries(run.starts), landed = Object.fromEntries(run.lands), items = [];

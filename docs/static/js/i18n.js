@@ -51,7 +51,7 @@
     "Today, <q>stop</q> is just a prompt, and agents run right past it":
       "今天的 <q>stop</q> 只是一条 prompt，Agent 直接越过它继续跑",
     "Agents think in long chains and act on files, calendars and accounts. When a user types <i>stop</i> in the middle of a task, the word is handed to the model, and everyone waits for the model to act on it.":
-      "Agent 的思考链很长，还会动文件、日历和账户。用户在任务中途打出 <i>stop</i>，这个词被交给模型，然后所有人都等着模型自己决定怎么办。",
+      "Agent 的思考链很长，还会动文件、日历和账户。用户在任务中途打出 <i>stop</i>，这个词被交给模型，然后所有人只能等着模型去照办。",
     "Actions still fire after <q>stop</q>":
       "打了 <q>stop</q>，操作照样执行",
     "Across six reasoning models on BFCL and AgentDojo, a tool call still executes after a typed stop in 30.9 to 84.7% of tasks when the word is queued or sent as a message.":
@@ -61,7 +61,7 @@
     "100% of pending calls leak through":
       "还没开始的调用，100% 漏过去",
     "In eight frameworks as they ship (LangGraph, OpenAI Agents SDK, AutoGen, CrewAI, Google ADK, PydanticAI, smolagents, OpenHands), every tool call that had not started when the user typed started anyway.":
-      "八个框架按出厂状态运行（LangGraph、OpenAI Agents SDK、AutoGen、CrewAI、Google ADK、PydanticAI、smolagents、OpenHands）：用户打字时还没开始的工具调用，全部照样开始了。",
+      "八个框架原样运行、不做任何改动（LangGraph、OpenAI Agents SDK、AutoGen、CrewAI、Google ADK、PydanticAI、smolagents、OpenHands）：用户打字时还没开始的工具调用，全部照样开始了。",
     "Prompts ask. Systems enforce.":
       "Prompt 是请求，系统才是保证",
     "Obedience to the same word falls from 56.7% to 12.2% when the text names a file, not the user, as the speaker (Qwen4, n = 90 per condition). Safety that relies on the model's compliance is not a guarantee.":
@@ -167,7 +167,7 @@
     "Hold on arrival. Judge in 0.08–0.50 s. Resume at the exact token.":
       "消息一到就按住。0.08–0.50 秒完成判断。从断点 token 原样恢复。",
     "StopGate is a training-free runtime layer. System code guards four places, and the model, in a short context of its own with no tools, only reads what the user meant.":
-      "StopGate 是一层不需要训练的运行时。系统代码守住四个卡点；模型只在一段不带工具的独立短上下文里，读一读用户是什么意思。",
+      "StopGate 是一个无需训练的运行时层。系统代码守住四个卡点；模型只在一段不带工具的独立短上下文里，读一读用户是什么意思。",
     "Output":
       "Output 输出",
     "Model text reaches the screen and the history only while a run is live. Text of a cut run is dropped.":
@@ -213,7 +213,7 @@
     "Fast, safe, informed, recoverable":
       "快、安全、知情、可恢复",
     "Six open-weight reasoning models, reasoning tasks from GSM8K, MATH and HumanEval, tool tasks from BFCL and AgentDojo. Six ways of handling the same typed stop at the same position of the same run.":
-      "六个开源权重的推理模型；推理任务来自 GSM8K、MATH 和 HumanEval，工具任务来自 BFCL 和 AgentDojo。同一次运行、同一个位置、同一句 stop，比较六种处理方式。",
+      "六个开放权重的推理模型；推理任务来自 GSM8K、MATH 和 HumanEval，工具任务来自 BFCL 和 AgentDojo。同一次运行、同一个位置、同一句 stop，比较六种处理方式。",
     "of 925":
       "/ 925",
     "calls started while the gate was shut":
@@ -225,7 +225,7 @@
     "of 210":
       "/ 210",
     "resumed runs ran every call exactly once":
-      "恢复的运行里，每次调用都恰好执行一次",
+      "次恢复的运行，每次调用都恰好执行一次",
     "seconds":
       "秒",
     "for the judge to read a message (medians of 0.08 to 0.50 s across six models)":
@@ -299,7 +299,7 @@
     "the call has returned · the gate ends the turn · the model is not asked":
       "调用已返回 · 闸门结束这一轮 · 不问模型",
     "read as a go-ahead in 1.7 s · the model goes on":
-      "1.7 秒后读作放行 · 模型继续",
+      "用 1.7 秒读出是放行 · 模型继续",
     "held at the gate for 1.7 s, then refused:":
       "在闸门前被按住 1.7 秒，随后被拒绝：",
     "running…":
@@ -386,6 +386,8 @@
       "已暂停",
     "stopped":
       "已停止",
+    "closed":
+      "已关闸",
     "done":
       "完成",
     "nothing waits":
